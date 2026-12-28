@@ -23,6 +23,12 @@ import {
   clearSyncConfig,
   syncProgressWithGist
 } from "./cloudSync.js";
+import {
+  POWERUPS,
+  SOUVENIRS,
+  getRankInfo,
+  computePerks
+} from "./shop.js";
 
 // ==========================================
 // STATE
@@ -198,7 +204,49 @@ function prepareQuestion(item) {
   };
 }
 
+let speedTimerId = null;
+
+function stopSpeedTimer() {
+  if (speedTimerId) {
+    clearInterval(speedTimerId);
+    speedTimerId = null;
+  }
+}
+
+function startSpeedTimer() {
+  stopSpeedTimer();
+  const run = appState.run;
+  if (!run || run.answered) return;
+  const durationMs = run.speedDurationSec * 1000;
+  run.questionStartedAt = Date.now();
+  run.speedRatio = 1;
+
+  speedTimerId = setInterval(() => {
+    if (!appState.run || appState.run.answered || appState.view !== "play") {
+      stopSpeedTimer();
+      return;
+    }
+    const elapsed = Date.now() - appState.run.questionStartedAt;
+    const ratio = Math.max(0, 1 - elapsed / durationMs);
+    appState.run.speedRatio = ratio;
+    const fill = document.getElementById("speed-bonus-fill");
+    if (fill) {
+      fill.style.width = `${Math.round(ratio * 100)}%`;
+      fill.classList.toggle("low", ratio > 0 && ratio < 0.3);
+      fill.classList.toggle("expired", ratio <= 0);
+    }
+    if (ratio <= 0) {
+      stopSpeedTimer();
+    }
+  }, 80);
+}
+
+const NPC_PRAISE = ["すごい！", "いいね！", "完璧！", "さすが！", "最高！"];
+const NPC_RETRY = ["ドンマイ！", "惜しい！", "次いこう！"];
+
 function launchRun({ mode, stopId, title, subtitle, accent, questions }) {
+  const perks = computePerks(save.ownedSouvenirs);
+  const startRank = getRankInfo(save.xp).current.level;
   appState.run = {
     mode,
     stopId,
@@ -211,20 +259,38 @@ function launchRun({ mode, stopId, title, subtitle, accent, questions }) {
     combo: 0,
     bestCombo: 0,
     earnedYen: 0,
+    earnedXp: 0,
+    hearts: perks.maxHearts,
+    maxHearts: perks.maxHearts,
+    speedDurationSec: perks.speedDurationSec,
+    speedRatio: 1,
+    questionStartedAt: Date.now(),
+    startRankLevel: startRank,
+    leveledUp: false,
+    outOfHearts: false,
     answered: false,
     wasCorrect: false,
+    lastYenGain: 0,
+    lastXpGain: 0,
+    lastWasFast: false,
+    npcReaction: "",
     selectedChoice: null,
     builtTileIds: [],
+    eliminatedChoices: [],
+    hintUsedThisQ: false,
     stampResult: null
   };
   appState.view = "play";
   render();
+  startSpeedTimer();
 }
 
 function submitChoiceAnswer(choiceValue, isCorrect) {
   const run = appState.run;
   if (!run || run.answered) return;
 
+  stopSpeedTimer();
+  const perks = computePerks(save.ownedSouvenirs);
   const q = run.questions[run.index];
   run.answered = true;
   run.selectedChoice = choiceValue;
@@ -237,15 +303,80 @@ function submitChoiceAnswer(choiceValue, isCorrect) {
     run.combo += 1;
     if (run.combo > run.bestCombo) run.bestCombo = run.combo;
     if (run.combo > save.bestStreak) save.bestStreak = run.combo;
-    const gain = 100 + (run.combo - 1) * 25;
-    run.earnedYen += gain;
-    save.yen += gain;
+
+    const fastBonusYen = run.speedRatio > 0.1 ? Math.round(25 + run.speedRatio * 55) : 0;
+    const fastBonusXp = run.speedRatio > 0.1 ? Math.round(8 + run.speedRatio * 14) : 0;
+    run.lastWasFast = fastBonusYen > 0;
+
+    const baseYen = 100 + (run.combo - 1) * 25 + fastBonusYen;
+    const finalYen = Math.round(baseYen * perks.yenMult);
+    const baseXp = 25 + (run.combo - 1) * 8 + fastBonusXp;
+    const finalXp = Math.round(baseXp * perks.xpMult);
+
+    run.lastYenGain = finalYen;
+    run.lastXpGain = finalXp;
+    run.earnedYen += finalYen;
+    run.earnedXp += finalXp;
+    save.yen += finalYen;
+    save.xp += finalXp;
+
+    if (getRankInfo(save.xp).current.level > run.startRankLevel) {
+      run.leveledUp = true;
+    }
+
+    run.npcReaction = NPC_PRAISE[Math.min(run.combo - 1, NPC_PRAISE.length - 1)];
     playCorrect(run.combo, save.settings.sound);
   } else {
     run.combo = 0;
+    run.lastYenGain = 0;
+    run.lastXpGain = 0;
+    run.lastWasFast = false;
+    run.hearts = Math.max(0, run.hearts - 1);
+    run.npcReaction = NPC_RETRY[Math.floor(Math.random() * NPC_RETRY.length)];
     playWrong(save.settings.sound);
   }
 
+  persistSave(save);
+  render();
+}
+
+function useHintPowerup() {
+  const run = appState.run;
+  if (!run || run.answered || run.hintUsedThisQ || (save.bag?.hint || 0) <= 0) return;
+
+  const q = run.questions[run.index];
+  const item = q.item;
+
+  if (item.type === "vocab") {
+    const langOpts = item.options[save.settings.lang] || item.options.en;
+    const correctText = localized(item.meaning);
+    const wrongOpts = langOpts.filter((o) => o !== correctText);
+    run.eliminatedChoices = shuffle(wrongOpts).slice(0, 2);
+  } else if (item.type === "grammar") {
+    const wrongOpts = q.shuffledChoices.filter((c) => c !== item.answer);
+    run.eliminatedChoices = shuffle(wrongOpts).slice(0, 2);
+  } else if (item.type === "builder") {
+    const firstNeeded = item.tiles[0];
+    const matchTile = q.tilePool.find((tile) => tile.text === firstNeeded);
+    if (matchTile) {
+      run.builtTileIds = [matchTile.id];
+    }
+  }
+
+  save.bag.hint -= 1;
+  run.hintUsedThisQ = true;
+  playTap(save.settings.sound);
+  persistSave(save);
+  render();
+}
+
+function useOnigiriHeal() {
+  const run = appState.run;
+  if (!run || run.hearts >= run.maxHearts || (save.bag?.onigiri || 0) <= 0) return;
+  save.bag.onigiri -= 1;
+  run.hearts = Math.min(run.maxHearts, run.hearts + 1);
+  run.npcReaction = "元気出た！🍙";
+  playStamp(save.settings.sound);
   persistSave(save);
   render();
 }
@@ -290,6 +421,15 @@ function nextQuestion() {
   const run = appState.run;
   if (!run) return;
   playTap(save.settings.sound);
+  stopSpeedTimer();
+
+  if (run.hearts <= 0) {
+    run.outOfHearts = true;
+    appState.view = "results";
+    render();
+    autoSyncIfConnected();
+    return;
+  }
 
   if (run.index + 1 < run.questions.length) {
     run.index += 1;
@@ -297,7 +437,11 @@ function nextQuestion() {
     run.wasCorrect = false;
     run.selectedChoice = null;
     run.builtTileIds = [];
+    run.eliminatedChoices = [];
+    run.hintUsedThisQ = false;
+    run.npcReaction = "";
     render();
+    startSpeedTimer();
     return;
   }
 
@@ -425,6 +569,10 @@ function renderBottomNav() {
         <span class="nav-icon">📖</span>
         <span>${t("navReview")}${weakCount > 0 ? ` <em class="nav-badge">${weakCount}</em>` : ""}</span>
       </button>
+      <button class="nav-btn ${appState.view === "shop" ? "active" : ""}" data-action="nav" data-view="shop">
+        <span class="nav-icon">🛍️</span>
+        <span>${t("navShop")}</span>
+      </button>
       <button class="nav-btn ${appState.view === "stamps" ? "active" : ""}" data-action="nav" data-view="stamps">
         <span class="nav-icon">💮</span>
         <span>${t("navStamps")} <em class="nav-count">${totalStampsEarned()}/${STOPS.length}</em></span>
@@ -540,6 +688,10 @@ function renderInteractiveMap(filteredStops) {
 function renderMapView() {
   const weakCount = getWeakItems().length;
   const filteredStops = STOPS.filter((s) => appState.mapFilter === "all" || s.level === appState.mapFilter);
+  const rank = getRankInfo(save.xp);
+  const ownedIcons = SOUVENIRS.filter((s) => (save.ownedSouvenirs || []).includes(s.id))
+    .map((s) => `<span class="shelf-charm" title="${localized(s.name)}">${s.emoji}</span>`)
+    .join("");
 
   const stopsSectionHtml =
     appState.mapDisplay === "map"
@@ -553,9 +705,18 @@ function renderMapView() {
         <div class="hero-vertical-sign" aria-hidden="true">東京横丁</div>
         <div class="hero-content">
           <div class="hero-heading">
-            <div class="hero-kicker">日本旅 · JLPT N5–N4</div>
+            <div class="hero-kicker">${rank.current.icon} Lv.${rank.current.level} ${rank.current.jp} · ${localized(rank.current)}</div>
             <h1 class="hero-title">${t("appSubtitle")}</h1>
           </div>
+
+          <div class="rank-xp-row">
+            <div class="rank-xp-track">
+              <div class="rank-xp-fill" style="width: ${rank.pct}%"></div>
+            </div>
+            <span class="rank-xp-label">${save.xp} XP${rank.next ? ` / ${rank.next.minXp}` : " MAX"}</span>
+            ${ownedIcons ? `<span class="hero-charms">${ownedIcons}</span>` : ""}
+          </div>
+
           <div class="hero-stats">
             <div class="hero-stat">
               <div class="hero-stat-val">${totalStampsEarned()} / ${STOPS.length}</div>
@@ -647,14 +808,16 @@ function renderPlayView() {
         ${q.shuffledOptionIndices
           .map((optIdx) => {
             const text = langOpts[optIdx];
+            const isEliminated = run.eliminatedChoices.includes(text);
             let cls = "choice-btn";
+            if (isEliminated && !run.answered) cls += " eliminated";
             if (run.answered) {
               if (text === correctText) cls += " correct";
               else if (text === run.selectedChoice) cls += " wrong";
               else cls += " dimmed";
             }
             return `
-              <button class="${cls}" data-action="answer-vocab" data-value="${escapeHtml(text)}" data-correct="${text === correctText ? "1" : "0"}" ${run.answered ? "disabled" : ""}>
+              <button class="${cls}" data-action="answer-vocab" data-value="${escapeHtml(text)}" data-correct="${text === correctText ? "1" : "0"}" ${run.answered || isEliminated ? "disabled" : ""}>
                 ${escapeHtml(text)}
               </button>
             `;
@@ -684,14 +847,16 @@ function renderPlayView() {
       <div class="choices-grid grammar-choices">
         ${q.shuffledChoices
           .map((choice) => {
+            const isEliminated = run.eliminatedChoices.includes(choice);
             let cls = "choice-btn grammar-btn";
+            if (isEliminated && !run.answered) cls += " eliminated";
             if (run.answered) {
               if (choice === item.answer) cls += " correct";
               else if (choice === run.selectedChoice) cls += " wrong";
               else cls += " dimmed";
             }
             return `
-              <button class="${cls}" data-action="answer-grammar" data-value="${escapeHtml(choice)}" data-correct="${choice === item.answer ? "1" : "0"}" ${run.answered ? "disabled" : ""}>
+              <button class="${cls}" data-action="answer-grammar" data-value="${escapeHtml(choice)}" data-correct="${choice === item.answer ? "1" : "0"}" ${run.answered || isEliminated ? "disabled" : ""}>
                 ${escapeHtml(choice)}
               </button>
             `;
@@ -752,12 +917,27 @@ function renderPlayView() {
     `;
   }
 
+  const heartsHtml = Array.from({ length: run.maxHearts }, (_, i) =>
+    `<span class="heart-icon ${i < run.hearts ? "alive" : "lost"}">${i < run.hearts ? "❤️" : "🖤"}</span>`
+  ).join("");
+
+  const hintCount = save.bag?.hint || 0;
+  const onigiriCount = save.bag?.onigiri || 0;
+
   const feedbackHtml = run.answered
     ? `
       <section class="feedback-sheet ${run.wasCorrect ? "is-correct" : "is-wrong"}">
         <div class="feedback-header">
           <div class="feedback-title">${run.wasCorrect ? t("correctTitle") : t("wrongTitle")}</div>
-          ${run.wasCorrect ? `<div class="yen-gain">+¥${100 + (run.combo - 1) * 25}</div>` : ""}
+          ${
+            run.wasCorrect
+              ? `<div class="reward-pills">
+                  ${run.lastWasFast ? `<span class="fast-pill">⚡ ${t("fastReply")}</span>` : ""}
+                  <span class="yen-gain">+¥${run.lastYenGain}</span>
+                  <span class="xp-gain">+${run.lastXpGain} XP</span>
+                </div>`
+              : `<span class="heart-loss-pill">-1 ❤️</span>`
+          }
         </div>
         ${
           !run.wasCorrect
@@ -771,14 +951,14 @@ function renderPlayView() {
           <p>${escapeHtml(localized(item.note))}</p>
         </div>
         <button class="btn-primary full-width" data-action="next-question">
-          ${run.index + 1 < run.questions.length ? t("nextQuestion") : t("finishStop")} →
+          ${run.hearts <= 0 || run.index + 1 >= run.questions.length ? t("finishStop") : t("nextQuestion")} →
         </button>
       </section>
     `
     : "";
 
   return `
-    <main class="container play-view" style="--stop-color: ${run.accent};">
+    <main class="container play-view ${run.answered && !run.wasCorrect ? "shake-miss" : ""}" style="--stop-color: ${run.accent};">
       <div class="play-header">
         <button class="btn-ghost small" data-action="quit-run">← ${t("quitRun")}</button>
         <div class="play-progress-wrap">
@@ -795,14 +975,42 @@ function renderPlayView() {
         </div>
       </div>
 
+      <div class="game-hud-bar">
+        <div class="hearts-row" aria-label="Hearts">${heartsHtml}</div>
+        <div class="speed-meter" title="${t("speedBonus")}">
+          <span class="speed-icon">⚡</span>
+          <div class="speed-track">
+            <div id="speed-bonus-fill" class="speed-fill" style="width: ${Math.round(run.speedRatio * 100)}%"></div>
+          </div>
+        </div>
+        <div class="powerup-bar">
+          <button
+            class="powerup-btn"
+            data-action="use-hint"
+            ${run.answered || run.hintUsedThisQ || hintCount <= 0 ? "disabled" : ""}
+            title="${t("useHint")}"
+          >
+            💡 <span>${hintCount}</span>
+          </button>
+          <button
+            class="powerup-btn"
+            data-action="use-heal"
+            ${run.hearts >= run.maxHearts || onigiriCount <= 0 ? "disabled" : ""}
+            title="${t("useHeal")}"
+          >
+            🍙 <span>${onigiriCount}</span>
+          </button>
+        </div>
+      </div>
+
       <section class="scene-strip illustrated">
         <div class="scene-backdrop">${renderStopScene(stop.id)}</div>
         <div class="scene-backdrop-shade"></div>
-        <div class="npc-avatar" title="${localized(stop.npc)}">${stop.npc.emoji}</div>
+        <div class="npc-avatar ${run.answered ? (run.wasCorrect ? "npc-happy" : "npc-oops") : ""}" title="${localized(stop.npc)}">${stop.npc.emoji}</div>
         <div class="scene-text">
           <div class="scene-top">
             <span class="npc-name">${localized(stop.npc)} (${stop.npc.jp})</span>
-            <span class="type-pill">${typeLabel} · ${item.level}</span>
+            ${run.npcReaction ? `<span class="npc-bubble">${run.npcReaction}</span>` : `<span class="type-pill">${typeLabel} · ${item.level}</span>`}
           </div>
           <p class="scene-desc">${escapeHtml(localized(item.scene))}</p>
         </div>
@@ -847,14 +1055,22 @@ function renderResultsView() {
     }
   }
 
+  const rank = getRankInfo(save.xp);
+
   return `
     <main class="container results-view">
       <section class="results-card">
-        <div class="results-lantern">${accuracy >= 80 ? "🏮✨" : accuracy >= 60 ? "🏮" : "🌙"}</div>
-        <h2>${t("resultsTitle")}</h2>
-        <p class="results-sub">${run.title}</p>
+        <div class="results-lantern">${run.outOfHearts ? "🍙💤" : accuracy >= 80 ? "🏮✨" : accuracy >= 60 ? "🏮" : "🌙"}</div>
+        <h2>${run.outOfHearts ? t("outOfHeartsTitle") : t("resultsTitle")}</h2>
+        <p class="results-sub">${run.outOfHearts ? t("outOfHeartsSub") : run.title}</p>
 
-        <div class="results-stats">
+        ${
+          run.leveledUp
+            ? `<div class="levelup-banner">🎉 ${t("levelUpBanner")} Lv.${rank.current.level} ${rank.current.icon} ${rank.current.jp} (${localized(rank.current)})</div>`
+            : ""
+        }
+
+        <div class="results-stats four-col">
           <div class="res-stat">
             <div class="res-val">${accuracy}%</div>
             <div class="res-lbl">${t("accuracy")} (${run.correctCount}/${run.questions.length})</div>
@@ -866,6 +1082,10 @@ function renderResultsView() {
           <div class="res-stat">
             <div class="res-val">+¥${run.earnedYen}</div>
             <div class="res-lbl">${t("earnedYen")}</div>
+          </div>
+          <div class="res-stat">
+            <div class="res-val">+${run.earnedXp}</div>
+            <div class="res-lbl">${t("xpEarned")}</div>
           </div>
         </div>
 
@@ -1060,12 +1280,75 @@ function renderSyncModal() {
   `;
 }
 
+function renderShopView() {
+  const owned = new Set(save.ownedSouvenirs || []);
+
+  const powerupsHtml = POWERUPS.map((p) => {
+    const count = save.bag?.[p.id] || 0;
+    const canAfford = save.yen >= p.price;
+    return `
+      <article class="shop-card">
+        <div class="shop-emoji">${p.emoji}</div>
+        <div class="shop-info">
+          <div class="shop-jp">${p.jp}</div>
+          <h3 class="shop-name">${localized(p.name)}</h3>
+          <p class="shop-desc">${localized(p.desc)}</p>
+          <div class="shop-bag-count">${t("inBag")} <strong>${count}</strong></div>
+        </div>
+        <button class="btn-primary shop-buy-btn" data-action="buy-powerup" data-id="${p.id}" ${canAfford ? "" : "disabled"}>
+          ¥${p.price}
+        </button>
+      </article>
+    `;
+  }).join("");
+
+  const souvenirsHtml = SOUVENIRS.map((s) => {
+    const isOwned = owned.has(s.id);
+    const canAfford = save.yen >= s.price;
+    return `
+      <article class="shop-card ${isOwned ? "is-owned" : ""}">
+        <div class="shop-emoji">${s.emoji}</div>
+        <div class="shop-info">
+          <div class="shop-jp">${s.jp}</div>
+          <h3 class="shop-name">${localized(s.name)}</h3>
+          <p class="shop-perk">✨ ${localized(s.perk)}</p>
+        </div>
+        ${
+          isOwned
+            ? `<span class="owned-pill">${t("ownedBadge")}</span>`
+            : `<button class="btn-primary shop-buy-btn" data-action="buy-souvenir" data-id="${s.id}" ${canAfford ? "" : "disabled"}>¥${s.price}</button>`
+        }
+      </article>
+    `;
+  }).join("");
+
+  return `
+    <main class="container shop-view">
+      <div class="section-header">
+        <h2>🛍️ ${t("shopTitle")}</h2>
+        <p>${t("shopSubtitle")}</p>
+      </div>
+
+      <h3 class="shop-group-title">${t("shopPowerups")}</h3>
+      <section class="shop-grid">
+        ${powerupsHtml}
+      </section>
+
+      <h3 class="shop-group-title">${t("shopSouvenirs")}</h3>
+      <section class="shop-grid">
+        ${souvenirsHtml}
+      </section>
+    </main>
+  `;
+}
+
 function render() {
   let content = "";
   if (appState.view === "map") content = renderMapView();
   else if (appState.view === "play") content = renderPlayView();
   else if (appState.view === "results") content = renderResultsView();
   else if (appState.view === "notebook") content = renderNotebookView();
+  else if (appState.view === "shop") content = renderShopView();
   else if (appState.view === "stamps") content = renderStampsView();
 
   rootEl.innerHTML = `
@@ -1171,10 +1454,43 @@ rootEl.addEventListener("click", (e) => {
 
     case "quit-run":
       playTap(save.settings.sound);
+      stopSpeedTimer();
       appState.run = null;
       appState.view = "map";
       render();
       break;
+
+    case "use-hint":
+      useHintPowerup();
+      break;
+
+    case "use-heal":
+      useOnigiriHeal();
+      break;
+
+    case "buy-powerup": {
+      const p = POWERUPS.find((x) => x.id === target.dataset.id);
+      if (!p || save.yen < p.price) return;
+      save.yen -= p.price;
+      save.bag[p.id] = (save.bag[p.id] || 0) + 1;
+      playStamp(save.settings.sound);
+      persistSave(save);
+      render();
+      autoSyncIfConnected();
+      break;
+    }
+
+    case "buy-souvenir": {
+      const s = SOUVENIRS.find((x) => x.id === target.dataset.id);
+      if (!s || save.yen < s.price || save.ownedSouvenirs.includes(s.id)) return;
+      save.yen -= s.price;
+      save.ownedSouvenirs.push(s.id);
+      playStamp(save.settings.sound);
+      persistSave(save);
+      render();
+      autoSyncIfConnected();
+      break;
+    }
 
     case "speak":
       speakJapanese(target.dataset.text);

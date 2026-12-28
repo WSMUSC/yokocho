@@ -108,10 +108,20 @@ export function mergeSaves(local, remote) {
     }
   }
 
+  const mergedSouvenirs = Array.from(
+    new Set([...(local.ownedSouvenirs || []), ...(remote.ownedSouvenirs || [])])
+  );
+
   return {
     settings: { ...(remote.settings || {}), ...(local.settings || {}) },
     yen: Math.max(local.yen || 0, remote.yen || 0),
+    xp: Math.max(local.xp || 0, remote.xp || 0),
     bestStreak: Math.max(local.bestStreak || 0, remote.bestStreak || 0),
+    ownedSouvenirs: mergedSouvenirs,
+    bag: {
+      hint: Math.max(local.bag?.hint ?? 0, remote.bag?.hint ?? 0),
+      onigiri: Math.max(local.bag?.onigiri ?? 0, remote.bag?.onigiri ?? 0)
+    },
     stamps: mergedStamps,
     itemStats: mergedStats
   };

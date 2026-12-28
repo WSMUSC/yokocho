@@ -8,7 +8,13 @@ const DEFAULT_STATE = {
     sound: true
   },
   yen: 0,
+  xp: 0,
   bestStreak: 0,
+  ownedSouvenirs: [],
+  bag: {
+    hint: 2,
+    onigiri: 1
+  },
   stamps: {}, // { [stopId]: { tier: 'bronze'|'silver'|'gold', bestScore: number, visits: number } }
   itemStats: {} // { [itemId]: { correct: number, wrong: number, streak: number, lastSeen: number } }
 };
@@ -21,7 +27,13 @@ export function loadSave() {
     return {
       settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
       yen: typeof parsed.yen === "number" ? parsed.yen : 0,
+      xp: typeof parsed.xp === "number" ? parsed.xp : 0,
       bestStreak: typeof parsed.bestStreak === "number" ? parsed.bestStreak : 0,
+      ownedSouvenirs: Array.isArray(parsed.ownedSouvenirs) ? parsed.ownedSouvenirs : [],
+      bag: {
+        hint: typeof parsed.bag?.hint === "number" ? parsed.bag.hint : DEFAULT_STATE.bag.hint,
+        onigiri: typeof parsed.bag?.onigiri === "number" ? parsed.bag.onigiri : DEFAULT_STATE.bag.onigiri
+      },
       stamps: parsed.stamps || {},
       itemStats: parsed.itemStats || {}
     };

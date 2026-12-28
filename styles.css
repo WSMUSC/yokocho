@@ -1874,6 +1874,308 @@ rt {
 }
 
 /* ==========================================
+   GAME MECHANICS: RANK XP, HEARTS, SPEED BAR, SHOP
+   ========================================== */
+.rank-xp-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(17, 19, 28, 0.72);
+  border: 1px solid rgba(245, 200, 118, 0.22);
+}
+
+.rank-xp-track {
+  flex: 1;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.rank-xp-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #F5A623, #FF6B4A);
+  transition: width 0.35s ease;
+}
+
+.rank-xp-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.hero-charms {
+  display: inline-flex;
+  gap: 4px;
+  font-size: 0.92rem;
+}
+
+.game-hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.hearts-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 1rem;
+}
+
+.heart-icon.lost {
+  opacity: 0.35;
+  transform: scale(0.88);
+}
+
+.speed-meter {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.speed-icon {
+  font-size: 0.9rem;
+}
+
+.speed-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.speed-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38C994, #F5A623);
+  transition: width 0.09s linear;
+}
+
+.speed-fill.low {
+  background: linear-gradient(90deg, #E85D4A, #F5A623);
+}
+
+.speed-fill.expired {
+  width: 0% !important;
+}
+
+.powerup-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.powerup-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.powerup-btn:hover:not(:disabled) {
+  border-color: var(--lantern);
+  transform: translateY(-1px);
+}
+
+.choice-btn.eliminated {
+  opacity: 0.18;
+  text-decoration: line-through;
+}
+
+.npc-bubble {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(245, 166, 35, 0.22);
+  border: 1px solid rgba(245, 166, 35, 0.55);
+  color: var(--gold);
+  font-size: 0.74rem;
+  font-weight: 700;
+  animation: pulsePop 0.28s ease;
+}
+
+.npc-avatar.npc-happy {
+  animation: pulsePop 0.35s ease;
+  border-color: var(--correct);
+}
+
+.npc-avatar.npc-oops {
+  border-color: var(--wrong);
+}
+
+.shake-miss {
+  animation: missShake 0.32s ease;
+}
+
+@keyframes missShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+}
+
+.reward-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.fast-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(56, 201, 148, 0.18);
+  color: #7DF0C4;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.xp-gain {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(155, 107, 255, 0.2);
+  color: #D1B8FF;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.heart-loss-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--wrong-bg);
+  color: var(--wrong);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.levelup-banner {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(248, 201, 87, 0.22), rgba(232, 93, 74, 0.22));
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 16px;
+  animation: pulsePop 0.4s ease;
+}
+
+.results-stats.four-col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* SHOP VIEW */
+.shop-group-title {
+  margin: 18px 0 10px;
+  font-size: 0.92rem;
+  color: var(--lantern);
+  letter-spacing: 0.02em;
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.shop-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 15px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.shop-card.is-owned {
+  border-color: rgba(56, 201, 148, 0.45);
+  background: linear-gradient(135deg, rgba(56, 201, 148, 0.08), var(--bg-card));
+}
+
+.shop-emoji {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.shop-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.shop-jp {
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.74rem;
+  color: var(--lantern);
+}
+
+.shop-name {
+  margin: 0 0 3px;
+  font-size: 0.95rem;
+}
+
+.shop-desc,
+.shop-perk {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.shop-perk {
+  color: #9BF3D0;
+}
+
+.shop-bag-count {
+  margin-top: 4px;
+  font-size: 0.74rem;
+  color: var(--text-soft);
+}
+
+.owned-pill {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--correct-bg);
+  color: var(--correct);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .shop-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
    BOTTOM NAV
    ========================================== */
 .bottom-nav {
