@@ -45,12 +45,56 @@ body {
   min-height: 100%;
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(232, 93, 74, 0.18), transparent 65%),
-    radial-gradient(ellipse 60% 35% at 85% 5%, rgba(245, 166, 35, 0.12), transparent 60%);
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(232, 93, 74, 0.2), transparent 65%),
+    radial-gradient(ellipse 60% 35% at 85% 5%, rgba(245, 166, 35, 0.14), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23F5DFBA' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M0 40 A20 20 0 0 1 40 40 M8 40 A12 12 0 0 1 32 40 M15 40 A5 5 0 0 1 25 40'/%3E%3Cpath d='M40 40 A20 20 0 0 1 80 40 M48 40 A12 12 0 0 1 72 40 M55 40 A5 5 0 0 1 65 40'/%3E%3Cpath d='M20 20 A20 20 0 0 1 60 20 M28 20 A12 12 0 0 1 52 20 M35 20 A5 5 0 0 1 45 20'/%3E%3Cpath d='M-20 20 A20 20 0 0 1 20 20 M-12 20 A12 12 0 0 1 12 20'/%3E%3Cpath d='M60 20 A20 20 0 0 1 100 20 M68 20 A12 12 0 0 1 92 20'/%3E%3C/g%3E%3C/svg%3E");
   color: var(--text);
   font-family: "Noto Sans Thai", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle drifting sakura petals */
+.sakura-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.sakura-petal {
+  position: absolute;
+  top: -18px;
+  border-radius: 75% 15% 75% 15%;
+  background: linear-gradient(135deg, rgba(255, 206, 220, 0.55), rgba(242, 138, 165, 0.25));
+  animation: sakuraFall linear infinite;
+}
+
+@keyframes sakuraFall {
+  0% {
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(68px, 105vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.sway-lantern {
+  animation: lanternSway 4.8s ease-in-out infinite alternate;
+}
+
+@keyframes lanternSway {
+  0% { transform: rotate(-2.4deg); }
+  100% { transform: rotate(2.4deg); }
 }
 
 button {
@@ -102,18 +146,13 @@ rt {
   user-select: none;
 }
 
-.brand-lantern {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(160deg, #FF704D, #C83228);
-  color: #FFF6E5;
-  font-family: "Shippori Mincho", serif;
-  font-size: 1.25rem;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 0 18px rgba(232, 93, 74, 0.45);
+.brand-lantern-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  object-fit: cover;
+  border: 1px solid rgba(245, 166, 35, 0.45);
+  box-shadow: 0 0 16px rgba(232, 93, 74, 0.42);
 }
 
 .brand-title {
@@ -203,40 +242,99 @@ rt {
    CONTAINER & LAYOUT
    ========================================== */
 .container {
-  max-width: 820px;
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
   margin: 0 auto;
-  padding: 20px 16px 96px;
+  padding: 20px 16px 116px;
 }
 
 /* ==========================================
    HERO & QUICK MODES (MAP)
    ========================================== */
-.hero-banner {
+.hero-banner.illustrated {
   position: relative;
-  padding: 18px 20px;
+  min-height: 224px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(35, 39, 58, 0.95), rgba(24, 27, 42, 0.95));
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  margin-bottom: 16px;
+  background: #171A29;
+  border: 1px solid rgba(245, 200, 118, 0.25);
+  box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 241, 214, 0.06);
+  margin-bottom: 18px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
-.lantern-row {
+.hero-svg {
   position: absolute;
-  top: -6px;
-  right: 16px;
-  display: flex;
-  gap: 10px;
-  font-size: 1.5rem;
-  opacity: 0.35;
-  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-vertical-sign {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  padding: 8px 6px;
+  border-radius: 6px;
+  background: rgba(185, 44, 37, 0.88);
+  border: 1px solid rgba(255, 224, 163, 0.55);
+  color: #FFF5E1;
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 18px 20px 16px;
+}
+
+.hero-heading {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.hero-kicker {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(17, 19, 28, 0.65);
+  border: 1px solid rgba(245, 166, 35, 0.4);
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 5px;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: "Shippori Mincho", "Noto Sans Thai", serif;
+  font-size: clamp(1.15rem, 3vw, 1.48rem);
+  font-weight: 700;
+  color: #FFF7E8;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
 }
 
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(17, 19, 28, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 241, 214, 0.14);
 }
 
 .hero-stat {
@@ -362,20 +460,85 @@ rt {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 14px;
-  padding: 16px;
   border-radius: var(--radius-lg);
   background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--stop-color);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
-  transition: transform 0.18s ease, border-color 0.18s ease;
+  border: 1px solid rgba(255, 241, 214, 0.14);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .stop-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 241, 214, 0.22);
-  border-top-color: var(--stop-accent);
+  transform: translateY(-4px);
+  border-color: var(--stop-accent);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+}
+
+.stop-scene-banner {
+  position: relative;
+  height: 118px;
+  overflow: hidden;
+  border-bottom: 2px solid var(--stop-color);
+}
+
+.scene-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stop-scene-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(17, 19, 28, 0.08) 0%, rgba(17, 19, 28, 0.55) 100%);
+  pointer-events: none;
+}
+
+.noren-tag {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 8px 7px;
+  border-radius: 0 0 8px 8px;
+  background: rgba(17, 22, 38, 0.88);
+  border: 1px solid rgba(245, 200, 118, 0.4);
+  border-top: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.noren-level {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--lantern);
+  letter-spacing: 0.06em;
+}
+
+.noren-kanji {
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #FFF6E5;
+  line-height: 1.2;
+}
+
+.stop-scene-banner .stamp-mini {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: rgba(17, 19, 28, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.stop-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 16px;
+  flex: 1;
 }
 
 .stop-card-top {
@@ -616,15 +779,36 @@ rt {
   100% { transform: scale(1); }
 }
 
-.scene-strip {
+.scene-strip.illustrated {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 14px;
+  padding: 16px 16px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(245, 200, 118, 0.24);
   margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.scene-backdrop {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.scene-backdrop-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(17, 19, 28, 0.88) 0%, rgba(17, 19, 28, 0.68) 60%, rgba(17, 19, 28, 0.8) 100%);
+  pointer-events: none;
+}
+
+.scene-strip.illustrated .npc-avatar,
+.scene-strip.illustrated .scene-text {
+  position: relative;
+  z-index: 2;
 }
 
 .npc-avatar {
@@ -674,11 +858,14 @@ rt {
 }
 
 .prompt-card {
-  padding: 24px 20px;
+  position: relative;
+  padding: 26px 22px;
   border-radius: var(--radius-lg);
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(245, 166, 35, 0.08), transparent 70%),
+    var(--bg-card);
+  border: 1px solid rgba(245, 200, 118, 0.22);
+  box-shadow: var(--shadow), inset 0 0 0 4px rgba(17, 19, 28, 0.45), inset 0 0 0 5px rgba(245, 200, 118, 0.12);
   text-align: center;
   margin-bottom: 16px;
 }

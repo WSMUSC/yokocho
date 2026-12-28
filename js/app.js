@@ -1,5 +1,6 @@
 import { STOPS, ITEMS } from "./data.js";
 import { UI_STRINGS } from "./i18n.js";
+import { renderHeroArt, renderStopScene, renderSakuraLayer } from "./art.js";
 import {
   loadSave,
   persistSave,
@@ -316,7 +317,7 @@ function renderTopBar() {
   return `
     <header class="topbar">
       <div class="brand" data-action="go-map" role="button" tabindex="0">
-        <div class="brand-lantern" aria-hidden="true">横</div>
+        <img class="brand-lantern-img" src="icons/icon-192.png" alt="Yokocho lantern" />
         <div>
           <div class="brand-title">${t("appName")} <span class="brand-jp">横丁</span></div>
           <div class="brand-sub">${t("appSubtitle")}</div>
@@ -384,34 +385,42 @@ function renderMapView() {
 
       return `
         <article class="stop-card" style="--stop-color: ${stop.color}; --stop-accent: ${stop.accent};">
-          <div class="stop-card-top">
-            <div class="stop-icon-wrap">
-              <span class="stop-emoji">${stop.icon}</span>
-            </div>
-            <div class="stop-meta">
-              <div class="stop-badges">
-                <span class="jlpt-tag level-${stop.level.toLowerCase()}">${stop.level}</span>
-                <span class="stop-jp">${stop.jpName}</span>
-              </div>
-              <h3 class="stop-title">${localized(stop.name)}</h3>
-              <p class="stop-tagline">${localized(stop.tagline)}</p>
+          <div class="stop-scene-banner">
+            ${renderStopScene(stop.id)}
+            <div class="stop-scene-overlay"></div>
+            <div class="noren-tag">
+              <span class="noren-level">${stop.level}</span>
+              <span class="noren-kanji">${stop.stampText}</span>
             </div>
             ${tierBadge}
           </div>
 
-          <div class="stop-card-footer">
-            <div class="mastery-wrap">
-              <div class="mastery-labels">
-                <span>${t("mastery")}</span>
-                <span>${mastery}% · ${count} ${t("questions")}</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill" style="width: ${mastery}%"></div>
+          <div class="stop-card-body">
+            <div class="stop-card-top">
+              <div class="stop-meta">
+                <div class="stop-badges">
+                  <span class="jlpt-tag level-${stop.level.toLowerCase()}">${stop.level}</span>
+                  <span class="stop-jp">${stop.jpName}</span>
+                </div>
+                <h3 class="stop-title">${localized(stop.name)}</h3>
+                <p class="stop-tagline">${localized(stop.tagline)}</p>
               </div>
             </div>
-            <button class="btn-primary stop-enter-btn" data-action="start-stop" data-stop="${stop.id}">
-              ${stamp?.visits ? t("replayStop") : t("startStop")} →
-            </button>
+
+            <div class="stop-card-footer">
+              <div class="mastery-wrap">
+                <div class="mastery-labels">
+                  <span>${t("mastery")}</span>
+                  <span>${mastery}% · ${count} ${t("questions")}</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: ${mastery}%"></div>
+                </div>
+              </div>
+              <button class="btn-primary stop-enter-btn" data-action="start-stop" data-stop="${stop.id}">
+                ${stamp?.visits ? t("replayStop") : t("startStop")} →
+              </button>
+            </div>
           </div>
         </article>
       `;
@@ -420,22 +429,27 @@ function renderMapView() {
 
   return `
     <main class="container map-view">
-      <section class="hero-banner">
-        <div class="lantern-row" aria-hidden="true">
-          <span>🏮</span><span>🏮</span><span>🏮</span>
-        </div>
-        <div class="hero-stats">
-          <div class="hero-stat">
-            <div class="hero-stat-val">${totalStampsEarned()} / ${STOPS.length}</div>
-            <div class="hero-stat-lbl">${t("stampsEarned")}</div>
+      <section class="hero-banner illustrated">
+        ${renderHeroArt()}
+        <div class="hero-vertical-sign" aria-hidden="true">東京横丁</div>
+        <div class="hero-content">
+          <div class="hero-heading">
+            <div class="hero-kicker">日本旅 · JLPT N5–N4</div>
+            <h1 class="hero-title">${t("appSubtitle")}</h1>
           </div>
-          <div class="hero-stat">
-            <div class="hero-stat-val">${Object.keys(save.itemStats).length} / ${ITEMS.length}</div>
-            <div class="hero-stat-lbl">${t("itemsLearned")}</div>
-          </div>
-          <div class="hero-stat">
-            <div class="hero-stat-val">${save.bestStreak}🔥</div>
-            <div class="hero-stat-lbl">${t("bestCombo")}</div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-val">${totalStampsEarned()} / ${STOPS.length}</div>
+              <div class="hero-stat-lbl">${t("stampsEarned")}</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-val">${Object.keys(save.itemStats).length} / ${ITEMS.length}</div>
+              <div class="hero-stat-lbl">${t("itemsLearned")}</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-val">${save.bestStreak}🔥</div>
+              <div class="hero-stat-lbl">${t("bestCombo")}</div>
+            </div>
           </div>
         </div>
       </section>
@@ -654,7 +668,9 @@ function renderPlayView() {
         </div>
       </div>
 
-      <section class="scene-strip">
+      <section class="scene-strip illustrated">
+        <div class="scene-backdrop">${renderStopScene(stop.id)}</div>
+        <div class="scene-backdrop-shade"></div>
         <div class="npc-avatar" title="${localized(stop.npc)}">${stop.npc.emoji}</div>
         <div class="scene-text">
           <div class="scene-top">
@@ -855,6 +871,7 @@ function render() {
   else if (appState.view === "stamps") content = renderStampsView();
 
   rootEl.innerHTML = `
+    ${renderSakuraLayer()}
     ${renderTopBar()}
     ${content}
     ${renderBottomNav()}
