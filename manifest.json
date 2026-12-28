@@ -1,0 +1,17 @@
+{
+  "name": "Yokocho — 横丁 Japanese Journey",
+  "short_name": "Yokocho",
+  "description": "Learn JLPT N5–N4 vocabulary, phrases, and grammar by exploring iconic Tokyo stops.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#11131C",
+  "theme_color": "#11131C",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
