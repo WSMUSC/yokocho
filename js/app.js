@@ -18,6 +18,11 @@ import {
   playStamp,
   speakJapanese
 } from "./audio.js";
+import {
+  getSyncConfig,
+  clearSyncConfig,
+  syncProgressWithGist
+} from "./cloudSync.js";
 
 // ==========================================
 // STATE
@@ -28,7 +33,11 @@ const appState = {
   view: "map", // 'map' | 'play' | 'results' | 'notebook' | 'stamps'
   mapFilter: "all", // 'all' | 'N5' | 'N4'
   notebookFilter: "all", // 'all' | 'weak' | 'mastered' | 'vocab' | 'grammar' | 'builder'
-  run: null
+  run: null,
+  syncModalOpen: false,
+  syncBusy: false,
+  syncMessage: "",
+  syncError: ""
 };
 
 const rootEl = document.getElementById("app");
@@ -307,6 +316,42 @@ function nextQuestion() {
 
   appState.view = "results";
   render();
+  autoSyncIfConnected();
+}
+
+async function autoSyncIfConnected() {
+  const cfg = getSyncConfig();
+  if (!cfg.token || appState.syncBusy) return;
+  try {
+    appState.syncBusy = true;
+    const { merged } = await syncProgressWithGist(save);
+    save = merged;
+    persistSave(save);
+  } catch {
+    // stay quiet on background sync errors (offline, etc.)
+  } finally {
+    appState.syncBusy = false;
+    if (appState.view !== "play") render();
+  }
+}
+
+async function handleManualSync(tokenInput = null) {
+  if (appState.syncBusy) return;
+  appState.syncBusy = true;
+  appState.syncError = "";
+  appState.syncMessage = "";
+  render();
+  try {
+    const { merged } = await syncProgressWithGist(save, tokenInput);
+    save = merged;
+    persistSave(save);
+    appState.syncMessage = t("syncSuccess");
+  } catch (err) {
+    appState.syncError = err?.message || "Sync failed.";
+  } finally {
+    appState.syncBusy = false;
+    render();
+  }
 }
 
 // ==========================================
@@ -335,6 +380,9 @@ function renderTopBar() {
         </button>
         <button class="chip-toggle ${romaji ? "active" : ""}" data-action="toggle-romaji" title="${t("romaji")}">
           Aa
+        </button>
+        <button class="chip-toggle ${getSyncConfig().token ? "sync-connected" : ""}" data-action="open-sync" title="${t("syncTitle")}" aria-label="${t("syncTitle")}">
+          ☁️
         </button>
         <button class="chip-toggle ${sound ? "active" : ""}" data-action="toggle-sound" title="${t("soundOn")}" aria-label="${t("soundOn")}">
           ${sound ? "🔊" : "🔇"}
@@ -862,6 +910,77 @@ function capitalize(str = "") {
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
+function renderSyncModal() {
+  if (!appState.syncModalOpen) return "";
+  const cfg = getSyncConfig();
+  const isConnected = Boolean(cfg.token);
+  const lastTime = cfg.lastSyncedAt ? new Date(cfg.lastSyncedAt).toLocaleString() : "";
+
+  return `
+    <div class="modal-backdrop" data-action="close-sync-backdrop">
+      <section class="sync-modal" role="dialog" aria-modal="true" aria-label="${t("syncTitle")}">
+        <div class="sync-modal-head">
+          <div>
+            <h3>☁️ ${t("syncTitle")}</h3>
+            <span class="sync-status-pill ${isConnected ? "connected" : ""}">
+              ${isConnected ? `● ${t("syncConnected")}` : `○ ${t("syncNotConnected")}`}
+            </span>
+          </div>
+          <button class="btn-ghost small" data-action="close-sync">✕</button>
+        </div>
+
+        <p class="sync-subtitle">${t("syncSubtitle")}</p>
+
+        ${
+          !isConnected
+            ? `
+          <label class="sync-label" for="gh-token-input">${t("syncTokenLabel")}</label>
+          <input
+            id="gh-token-input"
+            class="sync-input"
+            type="password"
+            autocomplete="off"
+            placeholder="${t("syncTokenPlaceholder")}"
+          />
+          <a class="sync-help-link" href="https://github.com/settings/tokens/new?scopes=gist&description=Yokocho+Sync" target="_blank" rel="noopener noreferrer">
+            ${t("syncCreateToken")}
+          </a>
+        `
+            : `
+          <div class="sync-connected-box">
+            <div><strong>Gist:</strong> <code>yokocho-progress.json</code></div>
+            ${lastTime ? `<div class="sync-last-at">${t("syncLastAt")} ${escapeHtml(lastTime)}</div>` : ""}
+          </div>
+        `
+        }
+
+        ${appState.syncMessage ? `<div class="sync-feedback ok">${escapeHtml(appState.syncMessage)}</div>` : ""}
+        ${appState.syncError ? `<div class="sync-feedback err">${escapeHtml(appState.syncError)}</div>` : ""}
+
+        <div class="sync-actions">
+          ${
+            isConnected
+              ? `
+            <button class="btn-ghost danger" data-action="disconnect-sync" ${appState.syncBusy ? "disabled" : ""}>
+              ${t("syncDisconnect")}
+            </button>
+            <button class="btn-primary" data-action="run-sync" ${appState.syncBusy ? "disabled" : ""}>
+              ${appState.syncBusy ? t("syncSyncing") : t("syncNow")}
+            </button>
+          `
+              : `
+            <button class="btn-ghost" data-action="close-sync">${t("syncClose")}</button>
+            <button class="btn-primary" data-action="connect-sync" ${appState.syncBusy ? "disabled" : ""}>
+              ${appState.syncBusy ? t("syncSyncing") : t("syncConnect")}
+            </button>
+          `
+          }
+        </div>
+      </section>
+    </div>
+  `;
+}
+
 function render() {
   let content = "";
   if (appState.view === "map") content = renderMapView();
@@ -875,6 +994,7 @@ function render() {
     ${renderTopBar()}
     ${content}
     ${renderBottomNav()}
+    ${renderSyncModal()}
   `;
 }
 
@@ -1001,6 +1121,51 @@ rootEl.addEventListener("click", (e) => {
         render();
       }
       break;
+
+    case "open-sync":
+      playTap(save.settings.sound);
+      appState.syncModalOpen = true;
+      appState.syncError = "";
+      appState.syncMessage = "";
+      render();
+      break;
+
+    case "close-sync":
+      playTap(save.settings.sound);
+      appState.syncModalOpen = false;
+      render();
+      break;
+
+    case "close-sync-backdrop":
+      if (e.target === target) {
+        appState.syncModalOpen = false;
+        render();
+      }
+      break;
+
+    case "connect-sync": {
+      const input = document.getElementById("gh-token-input");
+      const tokenVal = input ? input.value.trim() : "";
+      if (!tokenVal) {
+        appState.syncError = "Please paste a GitHub token with the gist scope.";
+        render();
+        return;
+      }
+      handleManualSync(tokenVal);
+      break;
+    }
+
+    case "run-sync":
+      handleManualSync();
+      break;
+
+    case "disconnect-sync":
+      playTap(save.settings.sound);
+      clearSyncConfig();
+      appState.syncMessage = "";
+      appState.syncError = "";
+      render();
+      break;
   }
 });
 
@@ -1024,3 +1189,4 @@ if ("speechSynthesis" in window) {
 }
 
 render();
+autoSyncIfConnected();

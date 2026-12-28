@@ -70,7 +70,21 @@ export const UI_STRINGS = {
     resetConfirm: "Reset all stamps, Yen, and notebook progress?",
     tapToBuild: "Tap tiles below...",
     itemsLearned: "Seen",
-    speakUnavailable: "Japanese voice unavailable on this device"
+    speakUnavailable: "Japanese voice unavailable on this device",
+    syncTitle: "GitHub Gist Cloud Sync",
+    syncSubtitle: "Sync Yen, Eki Stamps & mastery across devices using a private GitHub Gist (you can reuse your Vinyl gist token!).",
+    syncConnected: "Connected",
+    syncNotConnected: "Not connected",
+    syncTokenLabel: "GitHub Personal Access Token (gist scope)",
+    syncTokenPlaceholder: "ghp_... or github_pat_...",
+    syncCreateToken: "Create a gist token on GitHub →",
+    syncNow: "Sync Now",
+    syncConnect: "Connect & Sync",
+    syncDisconnect: "Disconnect",
+    syncSyncing: "Syncing...",
+    syncSuccess: "Synced with private GitHub Gist!",
+    syncLastAt: "Last synced:",
+    syncClose: "Close"
   },
   th: {
     appName: "Yokocho",
@@ -143,6 +157,20 @@ export const UI_STRINGS = {
     resetConfirm: "ต้องการลบตราประทับ เงินเยน และสถิติทั้งหมดใช่ไหม?",
     tapToBuild: "แตะคำด้านล่างเพื่อเรียง...",
     itemsLearned: "เรียนแล้ว",
-    speakUnavailable: "อุปกรณ์นี้ไม่รองรับเสียงภาษาญี่ปุ่น"
+    speakUnavailable: "อุปกรณ์นี้ไม่รองรับเสียงภาษาญี่ปุ่น",
+    syncTitle: "ซิงก์ข้อมูลข้ามเครื่อง (GitHub Gist)",
+    syncSubtitle: "ซิงก์เงินเยน ตราประทับ และความแม่นยำข้ามอุปกรณ์ผ่าน GitHub Gist ส่วนตัว (ใช้ Token เดียวกับแอป Vinyl ได้เลย!)",
+    syncConnected: "เชื่อมต่อแล้ว",
+    syncNotConnected: "ยังไม่เชื่อมต่อ",
+    syncTokenLabel: "GitHub Personal Access Token (สิทธิ์ gist)",
+    syncTokenPlaceholder: "ghp_... หรือ github_pat_...",
+    syncCreateToken: "สร้าง gist token บน GitHub →",
+    syncNow: "ซิงก์ตอนนี้",
+    syncConnect: "เชื่อมต่อและซิงก์",
+    syncDisconnect: "ยกเลิกการเชื่อมต่อ",
+    syncSyncing: "กำลังซิงก์...",
+    syncSuccess: "ซิงก์กับ GitHub Gist ส่วนตัวเรียบร้อย!",
+    syncLastAt: "ซิงก์ล่าสุด:",
+    syncClose: "ปิด"
   }
 };
