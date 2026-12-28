@@ -47,8 +47,30 @@ export const STOPS = [
     stampText: "新宿駅"
   },
   {
-    id: "izakaya",
+    id: "cafe",
     order: 3,
+    level: "N5",
+    jpName: "カフェ",
+    kanjiMark: "茶",
+    color: "#D48A5C",
+    accent: "#F2B68A",
+    icon: "☕",
+    npc: {
+      emoji: "🧑‍🎨",
+      jp: "バリスタ",
+      en: "Café Barista",
+      th: "บาริสต้าคาเฟ่"
+    },
+    name: { en: "Harajuku Café", th: "คาเฟ่ฮาราจูกุ" },
+    tagline: {
+      en: "Past tense, existence & frequency (ました・あります・います)",
+      th: "อดีตกาล การมีอยู่ และความถี่ (ました・あります・います)"
+    },
+    stampText: "原宿茶"
+  },
+  {
+    id: "izakaya",
+    order: 4,
     level: "N5",
     jpName: "いざかや",
     kanjiMark: "酒",
@@ -69,8 +91,30 @@ export const STOPS = [
     stampText: "居酒屋"
   },
   {
+    id: "asakusa",
+    order: 5,
+    level: "N5",
+    jpName: "あさくさ",
+    kanjiMark: "雷",
+    color: "#E0533C",
+    accent: "#FF8773",
+    icon: "🏯",
+    npc: {
+      emoji: "🧓",
+      jp: "お店の人",
+      en: "Asakusa Shopkeeper",
+      th: "เจ้าของร้านของฝากอาซากุสะ"
+    },
+    name: { en: "Asakusa Gate", th: "วัดอาซากุสะ (คามินาริมง)" },
+    tagline: {
+      en: "Demonstratives, offers & gifts (この・その・ましょうか・あげる)",
+      th: "คำชี้เฉพาะ การเสนอตัวช่วย และการให้ของฝาก (この・ましょうか・あげる)"
+    },
+    stampText: "浅草寺"
+  },
+  {
     id: "shrine",
-    order: 4,
+    order: 6,
     level: "N4",
     jpName: "じんじゃ",
     kanjiMark: "社",
@@ -91,8 +135,30 @@ export const STOPS = [
     stampText: "明治社"
   },
   {
+    id: "akihabara",
+    order: 7,
+    level: "N4",
+    jpName: "あきはばら",
+    kanjiMark: "電",
+    color: "#38A3E8",
+    accent: "#7CCBFF",
+    icon: "🎮",
+    npc: {
+      emoji: "🧑‍💻",
+      jp: "店員",
+      en: "Akiba Tech Clerk",
+      th: "พนักงานร้านไอทีอากิฮาบาระ"
+    },
+    name: { en: "Akihabara Arcade", th: "ย่านอากิฮาบาระ" },
+    tagline: {
+      en: "Obligation, ease & excess (なければなりません・やすい・すぎる)",
+      th: "ความจำเป็น ความง่าย/ยาก และความเกินพอดี (なければなりません・やすい・すぎる)"
+    },
+    stampText: "秋葉原"
+  },
+  {
     id: "shibuya",
-    order: 5,
+    order: 8,
     level: "N4",
     jpName: "しぶや",
     kanjiMark: "街",
@@ -113,8 +179,30 @@ export const STOPS = [
     stampText: "渋谷街"
   },
   {
+    id: "tower",
+    order: 9,
+    level: "N4",
+    jpName: "タワー",
+    kanjiMark: "塔",
+    color: "#FF6B4A",
+    accent: "#FFA18A",
+    icon: "🗼",
+    npc: {
+      emoji: "📸",
+      jp: "ガイド",
+      en: "Tower Guide",
+      th: "ไกด์โตเกียวทาวเวอร์"
+    },
+    name: { en: "Tokyo Tower", th: "โตเกียวทาวเวอร์" },
+    tagline: {
+      en: "Opinions, quotes & appearances (〜と思う・と言う・のに・そう)",
+      th: "ความคิดเห็น คำพูดอ้างอิง และลักษณะที่ดูเหมือน (〜と思う・のに・そう)"
+    },
+    stampText: "東京塔"
+  },
+  {
     id: "onsen",
-    order: 6,
+    order: 10,
     level: "N4",
     jpName: "おんせん",
     kanjiMark: "湯",
@@ -1269,6 +1357,734 @@ export const ITEMS = [
     note: {
       en: "お世話になりました is a heartfelt Japanese phrase used when checking out of a ryokan, leaving a host family, or thanking someone who helped you.",
       th: "お世話になりました เป็นคำขอบคุณที่ลึกซึ้งมากในวัฒนธรรมญี่ปุ่น ใช้ตอนเช็กเอาต์จากเรียวกัง หรือขอบคุณคนที่คอยดูแลช่วยเหลือเรา"
+    }
+  },
+
+  // ==========================================
+  // STOP 3: HARAJUKU CAFÉ (N5)
+  // ==========================================
+  {
+    id: "c1",
+    stopId: "cafe",
+    level: "N5",
+    type: "grammar",
+    scene: {
+      en: "You spot a cute calico cat sleeping near the café window.",
+      th: "คุณเห็นแมวสามสีน่ารักกำลังนอนหลับอยู่ริมหน้าต่างคาเฟ่"
+    },
+    sentenceBefore: "窓[まど]のそばに猫[ねこ]が",
+    sentenceAfter: "。",
+    answer: "います",
+    choices: ["います", "あります", "します", "きます"],
+    fullJp: "窓[まど]のそばに猫[ねこ]がいます。",
+    romaji: "mado no soba ni neko ga imasu.",
+    meaning: { en: "There is a cat by the window.", th: "มีแมวอยู่ข้างหน้าต่าง" },
+    note: {
+      en: "Use います for living things (people, animals) and あります for non-living objects and places!",
+      th: "ใช้ います สำหรับสิ่งมีชีวิต (คน/สัตว์) และใช้ あります สำหรับสิ่งของหรือสถานที่ที่ไม่มีชีวิต"
+    }
+  },
+  {
+    id: "c2",
+    stopId: "cafe",
+    level: "N5",
+    type: "grammar",
+    scene: {
+      en: "You point out that there is a menu on the wooden table.",
+      th: "คุณบอกว่ามีเมนูกาแฟวางอยู่บนโต๊ะไม้"
+    },
+    sentenceBefore: "テーブルの上[うえ]にメニューが",
+    sentenceAfter: "。",
+    answer: "あります",
+    choices: ["あります", "います", "です", "なります"],
+    fullJp: "テーブルの上[うえ]にメニューがあります。",
+    romaji: "teeburu no ue ni menyuu ga arimasu.",
+    meaning: { en: "There is a menu on the table.", th: "มีเมนูอยู่บนโต๊ะ" },
+    note: {
+      en: "[Place] に [Object] があります says where a non-living thing is located.",
+      th: "โครงสร้าง [สถานที่] に [สิ่งของ] があります ใช้บอกว่ามีสิ่งของอะไรตั้งอยู่ที่ไหน"
+    }
+  },
+  {
+    id: "c3",
+    stopId: "cafe",
+    level: "N5",
+    type: "grammar",
+    scene: {
+      en: "Tell the barista you drank matcha latte yesterday.",
+      th: "เล่าให้บาริสต้าฟังว่าเมื่อวานคุณดื่มมัทฉะลาเต้มา"
+    },
+    sentenceBefore: "きのう抹茶[まっちゃ]ラテを飲[の]",
+    sentenceAfter: "。",
+    answer: "みました",
+    choices: ["みました", "みます", "みましょう", "みません"],
+    fullJp: "きのう抹茶[まっちゃ]ラテを飲[の]みました。",
+    romaji: "kinou matcha rate o nomimashita.",
+    meaning: { en: "I drank a matcha latte yesterday.", th: "เมื่อวานฉันดื่มมัทฉะลาเต้" },
+    note: {
+      en: "Change 〜ます to 〜ました for polite past tense (飲みます → 飲みました = drank).",
+      th: "เปลี่ยน 〜ます เป็น 〜ました เพื่อทำเป็นอดีตกาลสุภาพ (飲みます → 飲みました = ดื่มแล้ว)"
+    }
+  },
+  {
+    id: "c4",
+    stopId: "cafe",
+    level: "N5",
+    type: "vocab",
+    scene: {
+      en: "The barista recommends a sweet strawberry cake.",
+      th: "บาริสต้าแนะนำเค้กสตรอว์เบอร์รีรสหวานอร่อย"
+    },
+    jp: "甘[あま]いケーキ",
+    romaji: "amai keeki",
+    meaning: { en: "Sweet cake", th: "เค้กรสหวาน" },
+    options: {
+      en: ["Sweet cake", "Bitter coffee", "Spicy curry", "Salty soup"],
+      th: ["เค้กรสหวาน", "กาแฟรสขม", "แกงกะหรี่รสเผ็ด", "ซุปรสเค็ม"]
+    },
+    note: {
+      en: "甘い (あまい) = sweet, 苦い (にがい) = bitter, 辛い (からい) = spicy, しょっぱい = salty.",
+      th: "甘い (หวาน), 苦い (ขม), 辛い (เผ็ด), しょっぱい (เค็ม) — จำคู่กันไว้สั่งอาหารได้คล่องเลย!"
+    }
+  },
+  {
+    id: "c5",
+    stopId: "cafe",
+    level: "N5",
+    type: "vocab",
+    scene: {
+      en: "You ask if you can have your coffee to go.",
+      th: "คุณบอกบาริสต้าว่าต้องการสั่งกลับบ้าน"
+    },
+    jp: "持[も]ち帰[かえ]りでお願[ねが]いします。",
+    romaji: "mochikaeri de onegaishimasu.",
+    meaning: { en: "To go / takeout, please.", th: "สั่งกลับบ้านครับ/ค่ะ" },
+    options: {
+      en: [
+        "To go / takeout, please.",
+        "I will eat here, please.",
+        "No sugar, please.",
+        "Large size, please."
+      ],
+      th: [
+        "สั่งกลับบ้านครับ/ค่ะ",
+        "ทานที่ร้านครับ/ค่ะ",
+        "ไม่ใส่น้ำตาลครับ/ค่ะ",
+        "ขอแก้วใหญ่ครับ/ค่ะ"
+      ]
+    },
+    note: {
+      en: "持ち帰り (もちかえり) or テイクアウト = takeout. To dine in, say 店内 (てんない) でお願いします!",
+      th: "持ち帰り (โมจิคาเอริ) หรือ テイクアウト = กลับบ้าน ส่วนถ้าทานที่ร้านพูดว่า 店内 (เท็นไน) でお願いします"
+    }
+  },
+  {
+    id: "c6",
+    stopId: "cafe",
+    level: "N5",
+    type: "grammar",
+    scene: {
+      en: "Tell the barista you didn't eat breakfast this morning.",
+      th: "บอกว่าเช้านี้คุณยังไม่ได้กินข้าวเช้าเลย"
+    },
+    sentenceBefore: "今朝[けさ]は朝[あさ]ごはんを食[た]べ",
+    sentenceAfter: "。",
+    answer: "ませんでした",
+    choices: ["ませんでした", "ました", "ません", "ましょう"],
+    fullJp: "今朝[けさ]は朝[あさ]ごはんを食[た]べませんでした。",
+    romaji: "kesa wa asagohan o tabemasen deshita.",
+    meaning: { en: "I didn't eat breakfast this morning.", th: "เช้านี้ฉันไม่ได้กินข้าวเช้า" },
+    note: {
+      en: "Polite past negative is 〜ませんでした (食べます → 食べませんでした = did not eat).",
+      th: "อดีตกาลปฏิเสธแบบสุภาพคือ 〜ませんでした (食べます → 食べませんでした = ไม่ได้กิน)"
+    }
+  },
+  {
+    id: "c7",
+    stopId: "cafe",
+    level: "N5",
+    type: "builder",
+    scene: {
+      en: "Say that you sometimes come to this café.",
+      th: "บอกว่าคุณแวะมาที่คาเฟ่นี้เป็นบางครั้ง"
+    },
+    meaning: { en: "I sometimes come to this café.", th: "ฉันมาที่คาเฟ่นี้เป็นบางครั้ง" },
+    tiles: ["ときどき", "このカフェに", "来[き]ます。"],
+    distractors: ["ぜんぜん", "行[い]きました。"],
+    fullJp: "ときどきこのカフェに来[き]ます。",
+    romaji: "tokidoki kono kafe ni kimasu.",
+    note: {
+      en: "Frequency adverbs: いつも (always), よく (often), ときどき (sometimes), ぜんぜん + negative (never).",
+      th: "คำบอกความถี่: いつも (เสมอ), よく (บ่อย ๆ), ときどき (บางครั้ง), ぜんぜん + ปฏิเสธ (ไม่เลย)"
+    }
+  },
+  {
+    id: "c8",
+    stopId: "cafe",
+    level: "N5",
+    type: "vocab",
+    scene: {
+      en: "You ask the barista where the restroom is.",
+      th: "คุณถามบาริสต้าอย่างสุภาพว่าห้องน้ำอยู่ที่ไหน"
+    },
+    jp: "お手洗[てあら]いはどこですか。",
+    romaji: "otearai wa doko desu ka.",
+    meaning: { en: "Where is the restroom?", th: "ห้องน้ำอยู่ที่ไหนครับ/ค่ะ?" },
+    options: {
+      en: [
+        "Where is the restroom?",
+        "Where is the Wi-Fi password?",
+        "What time do you close?",
+        "May I sit here?"
+      ],
+      th: [
+        "ห้องน้ำอยู่ที่ไหนครับ/ค่ะ?",
+        "รหัส Wi-Fi อยู่ตรงไหนครับ/ค่ะ?",
+        "ร้านปิดกี่โมงครับ/ค่ะ?",
+        "นั่งตรงนี้ได้ไหมครับ/ค่ะ?"
+      ]
+    },
+    note: {
+      en: "お手洗い (おてあらい) is a polite way to say restroom (literally 'hand-washing place'). トイレ is also widely understood!",
+      th: "お手洗い (โอะเทะอะไร) เป็นคำสุภาพสำหรับห้องน้ำ (แปลตรงตัวว่าที่ล้างมือ) หรือใช้ トイレ ก็ได้เช่นกัน"
+    }
+  },
+
+  // ==========================================
+  // STOP 5: ASAKUSA GATE (N5)
+  // ==========================================
+  {
+    id: "a1",
+    stopId: "asakusa",
+    level: "N5",
+    type: "grammar",
+    scene: {
+      en: "You hold up a folding fan and ask about this one.",
+      th: "คุณหยิบพัดญี่ปุ่นขึ้นมาแล้วถามว่าพัดอันนี้ราคาเท่าไหร่"
+    },
+    sentenceBefore: "",
+    sentenceAfter: "扇子[せんす]はいくらですか。",
+    answer: "この",
+    choices: ["この", "これ", "ここ", "どれ"],
+    fullJp: "この扇子[せんす]はいくらですか。",
+    romaji: "kono sensu wa ikura desu ka.",
+    meaning: { en: "How much is this folding fan?", th: "พัดอันนี้ราคาเท่าไหร่ครับ/ค่ะ?" },
+    note: {
+      en: "Use この / その / あの / どの directly before a noun (この扇子 = this fan). これ stands alone without a noun!",
+      th: "ใช้ この / その / あの / どの วางหน้าคำนามโดยตรง (เช่น この扇子 = พัดอันนี้) ส่วน これ ใช้เดี่ยว ๆ ไม่มีคำนามตามหลัง"
+    }
+  },
+  {
+    id: "a2",
+    stopId: "asakusa",
+    level: "N5",
+    type: "grammar",
+    scene: {
+      en: "The shopkeeper sees your heavy bags and offers to help.",
+      th: "เจ้าของร้านเห็นคุณถือของหนัก เลยเสนอตัวว่า 'ให้ช่วยถือไหมครับ?'"
+    },
+    sentenceBefore: "荷物[にもつ]を持[も]ち",
+    sentenceAfter: "。",
+    answer: "ましょうか",
+    choices: ["ましょうか", "ませんか", "ました", "たいです"],
+    fullJp: "荷物[にもつ]を持[も]ちましょうか。",
+    romaji: "nimotsu o mochimashou ka.",
+    meaning: { en: "Shall I carry your bag?", th: "ให้ฉันช่วยถือกระเป๋าให้ไหมครับ?" },
+    note: {
+      en: "Verb stem + ましょうか politely offers help ('Shall I [verb] for you?').",
+      th: "กริยาตัด ます + ましょうか ใช้เสนอตัวช่วยเหลืออย่างสุภาพ แปลว่า 'ให้ฉัน...ให้ไหมครับ/คะ?'"
+    }
+  },
+  {
+    id: "a3",
+    stopId: "asakusa",
+    level: "N5",
+    type: "vocab",
+    scene: {
+      en: "You're picking out small gifts to bring back for friends.",
+      th: "คุณกำลังเลือกซื้อของฝากเล็ก ๆ น้อย ๆ กลับไปให้เพื่อน"
+    },
+    jp: "お土産[みやげ]",
+    romaji: "omiyage",
+    meaning: { en: "Souvenir", th: "ของฝาก" },
+    options: {
+      en: ["Souvenir", "Postcard", "Temple bell", "Kimono"],
+      th: ["ของฝาก", "โปสการ์ด", "ระฆังวัด", "กิโมโน"]
+    },
+    note: {
+      en: "お土産 (おみやげ) is a huge part of Japanese travel culture—local boxed sweets from each region!",
+      th: "お土産 (โอะมิยะเงะ) แปลว่าของฝาก ซึ่งเป็นวัฒนธรรมสำคัญมากเวลาไปเที่ยวญี่ปุ่น โดยเฉพาะขนมกล่องประจำท้องถิ่น"
+    }
+  },
+  {
+    id: "a4",
+    stopId: "asakusa",
+    level: "N5",
+    type: "grammar",
+    scene: {
+      en: "Tell the shopkeeper you'll give this matcha candy to your mother.",
+      th: "บอกเจ้าของร้านว่าคุณจะให้ขนมมัทฉะนี้กับคุณแม่"
+    },
+    sentenceBefore: "母[はは]",
+    sentenceAfter: "このお菓子[かし]をあげます。",
+    answer: "に",
+    choices: ["に", "で", "を", "から"],
+    fullJp: "母[はは]にこのお菓子[かし]をあげます。",
+    romaji: "haha ni kono okashi o agemasu.",
+    meaning: { en: "I will give this sweet to my mother.", th: "ฉันจะให้ขนมนี้กับคุณแม่" },
+    note: {
+      en: "[Recipient] に [Item] を あげます = give [item] to [recipient]. Use に to mark the person receiving the gift!",
+      th: "[ผู้รับ] に [สิ่งของ] を あげます แปลว่า ให้ของกับใคร โดยใช้ に ชี้ตัวผู้รับ"
+    }
+  },
+  {
+    id: "a5",
+    stopId: "asakusa",
+    level: "N5",
+    type: "vocab",
+    scene: {
+      en: "You admire the giant red lantern at Kaminarimon.",
+      th: "คุณมองดูโคมแดงยักษ์ที่ประตูคามินาริมงแล้วร้องชมว่าใหญ่และมีชื่อเสียงมาก"
+    },
+    jp: "有名[ゆうめい]なお寺[てら]",
+    romaji: "yuumei na otera",
+    meaning: { en: "A famous temple", th: "วัดที่มีชื่อเสียง" },
+    options: {
+      en: ["A famous temple", "A new museum", "An old bridge", "A tall mountain"],
+      th: ["วัดที่มีชื่อเสียง", "พิพิธภัณฑ์ใหม่", "สะพานเก่าแก่", "ภูเขาสูง"]
+    },
+    note: {
+      en: "Watch out! 有名 (ゆうめい, famous) ends in 'i' in romaji, but it is a na-adjective—so it takes な before a noun (有名なお寺).",
+      th: "ระวัง! 有名 (ยูเม = มีชื่อเสียง) เป็นคำคุณศัพท์กลุ่ม な ไม่ใช่กลุ่ม い จึงต้องเชื่อมคำนามด้วย な เป็น 有名なお寺"
+    }
+  },
+  {
+    id: "a6",
+    stopId: "asakusa",
+    level: "N5",
+    type: "grammar",
+    scene: {
+      en: "You received a cute postcard from a friend in Asakusa.",
+      th: "คุณได้รับโปสการ์ดน่ารักจากเพื่อนที่อาซากุสะ"
+    },
+    sentenceBefore: "友達[ともだち]から絵葉書[えはがき]を",
+    sentenceAfter: "。",
+    answer: "もらいました",
+    choices: ["もらいました", "あげました", "いました", "なりました"],
+    fullJp: "友達[ともだち]から絵葉書[えはがき]をもらいました。",
+    romaji: "tomodachi kara ehagaki o moraimashita.",
+    meaning: { en: "I received a postcard from my friend.", th: "ฉันได้รับโปสการ์ดจากเพื่อน" },
+    note: {
+      en: "[Person] から (or に) [Item] を もらいます = receive [item] from [person]. Opposite of あげます (give)!",
+      th: "[ผู้ให้] から/に [สิ่งของ] を もらいます แปลว่า ได้รับของจากใคร (ตรงข้ามกับ あげます ที่แปลว่าให้)"
+    }
+  },
+  {
+    id: "a7",
+    stopId: "asakusa",
+    level: "N5",
+    type: "builder",
+    scene: {
+      en: "Point to the tall red gate over there and ask what it is.",
+      th: "ชี้ไปที่ประตูสีแดงใหญ่ที่อยู่ไกลออกไปแล้วถามว่าอันนั้นคืออะไร"
+    },
+    meaning: { en: "What is that big gate over there?", th: "ประตูใหญ่ตรงโน้นคืออะไรครับ/ค่ะ?" },
+    tiles: ["あの", "大[おお]きい門[もん]は", "何[なん]ですか。"],
+    distractors: ["この", "だれですか。"],
+    fullJp: "あの大[おお]きい門[もん]は何[なん]ですか。",
+    romaji: "ano ookii mon wa nan desu ka.",
+    note: {
+      en: "あの refers to something far from both speaker and listener ('that ... over there').",
+      th: "あの ใช้ชี้สิ่งที่อยู่ไกลจากทั้งผู้พูดและผู้ฟัง แปลว่า '...โน้น'"
+    }
+  },
+  {
+    id: "a8",
+    stopId: "asakusa",
+    level: "N5",
+    type: "vocab",
+    scene: {
+      en: "You ask if you can pay by credit card at the souvenir stall.",
+      th: "คุณถามว่าสามารถจ่ายด้วยบัตรเครดิตได้ไหม"
+    },
+    jp: "カードは使[つか]えますか。",
+    romaji: "kaado wa tsukaemasu ka.",
+    meaning: { en: "Can I use a card?", th: "ใช้บัตรเครดิตได้ไหมครับ/ค่ะ?" },
+    options: {
+      en: [
+        "Can I use a card?",
+        "Is this tax-free?",
+        "Can you wrap this?",
+        "Do you have a smaller size?"
+      ],
+      th: [
+        "ใช้บัตรเครดิตได้ไหมครับ/ค่ะ?",
+        "อันนี้ปลอดภาษีไหมครับ/ค่ะ?",
+        "ช่วยห่อของขวัญได้ไหมครับ/ค่ะ?",
+        "มีไซส์เล็กกว่านี้ไหมครับ/ค่ะ?"
+      ]
+    },
+    note: {
+      en: "使う (つかう, to use) → 使える (つかえる, can use). Super handy phrase at traditional markets in Japan!",
+      th: "使う (ใช้) → 使える (สามารถใช้ได้) เป็นประโยคที่เอาตัวรอดได้ตลอดเวลาเดินตลาดดั้งเดิมในญี่ปุ่น!"
+    }
+  },
+
+  // ==========================================
+  // STOP 7: AKIHABARA ARCADE (N4)
+  // ==========================================
+  {
+    id: "ak1",
+    stopId: "akihabara",
+    level: "N4",
+    type: "grammar",
+    scene: {
+      en: "The clerk explains that this camera is super easy to use.",
+      th: "พนักงานอธิบายว่ากล้องรุ่นนี้ใช้งานง่ายมาก"
+    },
+    sentenceBefore: "このカメラはとても使[つか]い",
+    sentenceAfter: "です。",
+    answer: "やすい",
+    choices: ["やすい", "すぎる", "ながら", "つもり"],
+    fullJp: "このカメラはとても使[つか]いやすいです。",
+    romaji: "kono kamera wa totemo tsukaiyasui desu.",
+    meaning: { en: "This camera is very easy to use.", th: "กล้องตัวนี้ใช้งานง่ายมาก" },
+    note: {
+      en: "Verb ます-stem + やすい = 'easy to [verb]'. Opposite: ます-stem + にくい = 'hard to [verb]' (使いにくい).",
+      th: "กริยาตัด ます + やすい แปลว่า '...ง่าย' ส่วนตรงข้ามคือ + にくい แปลว่า '...ยาก' (เช่น 使いやすい = ใช้ง่าย)"
+    }
+  },
+  {
+    id: "ak2",
+    stopId: "akihabara",
+    level: "N4",
+    type: "grammar",
+    scene: {
+      en: "You check the price tag on a collector's figure—way too expensive!",
+      th: "คุณดูป้ายราคาฟิกเกอร์รุ่นลิมิเต็ดแล้วอุทานว่าแพงเกินไป!"
+    },
+    sentenceBefore: "これはちょっと高[たか]",
+    sentenceAfter: "ます。",
+    answer: "すぎ",
+    choices: ["すぎ", "やす", "にく", "たが"],
+    fullJp: "これはちょっと高[たか]すぎます。",
+    romaji: "kore wa chotto takasugimasu.",
+    meaning: { en: "This is a bit too expensive.", th: "อันนี้แพงเกินไปหน่อย" },
+    note: {
+      en: "Drop い from i-adjectives (高い → 高) or use verb ます-stem + すぎる to mean 'too [adj/verb] / excessively'.",
+      th: "ตัด い ออกจากคำคุณศัพท์ い (高い → 高) หรือใช้กริยาตัด ます แล้วเติม すぎる แปลว่า '...เกินไป'"
+    }
+  },
+  {
+    id: "ak3",
+    stopId: "akihabara",
+    level: "N4",
+    type: "grammar",
+    scene: {
+      en: "The clerk reminds you that you must show your passport for tax-free shopping.",
+      th: "พนักงานเตือนว่าสำหรับการช้อปปิ้งปลอดภาษี จำเป็นต้องแสดงพาสปอร์ต"
+    },
+    sentenceBefore: "パスポートを見[み]せ",
+    sentenceAfter: "。",
+    answer: "なければなりません",
+    choices: ["なければなりません", "なくてもいいです", "たことがあります", "かもしれません"],
+    fullJp: "パスポートを見[み]せなければなりません。",
+    romaji: "pasupooto o misenakereba narimasen.",
+    meaning: { en: "You must show your passport.", th: "คุณต้องแสดงหนังสือเดินทาง" },
+    note: {
+      en: "Verb ない-form (drop い) + ければなりません means 'must / have to [verb]'.",
+      th: "กริยารูป ない (ตัด い) + ければなりません แปลว่า 'จำเป็นต้อง...' เป็นไวยากรณ์หลักของ N4 เลย!"
+    }
+  },
+  {
+    id: "ak4",
+    stopId: "akihabara",
+    level: "N4",
+    type: "grammar",
+    scene: {
+      en: "The clerk says you don't have to buy a separate battery—it's included!",
+      th: "พนักงานบอกว่าไม่จำเป็นต้องซื้อแบตเตอรี่แยก เพราะมีมาให้ในกล่องแล้ว"
+    },
+    sentenceBefore: "電池[でんち]を買[か]わ",
+    sentenceAfter: "ですよ。",
+    answer: "なくてもいい",
+    choices: ["なくてもいい", "なければなりません", "てはいけません", "ほうがいい"],
+    fullJp: "電池[でんち]を買[か]わなくてもいいですよ。",
+    romaji: "denchi o kawanakute mo ii desu yo.",
+    meaning: { en: "You don't have to buy batteries.", th: "ไม่จำเป็นต้องซื้อถ่านก็ได้นะครับ" },
+    note: {
+      en: "ない-form (drop い) + くてもいいです means 'don't have to / it's okay not to [verb]'.",
+      th: "รูป ない (ตัด い) + くてもいいです แปลว่า 'ไม่จำเป็นต้อง...ก็ได้'"
+    }
+  },
+  {
+    id: "ak5",
+    stopId: "akihabara",
+    level: "N4",
+    type: "vocab",
+    scene: {
+      en: "Your phone battery is at 5% after taking photos all day.",
+      th: "แบตมือถือคุณเหลือ 5% หลังจากถ่ายรูปมาทั้งวัน"
+    },
+    jp: "充電[じゅうでん]する",
+    romaji: "juuden suru",
+    meaning: { en: "To charge (a battery/device)", th: "ชาร์จแบตเตอรี่" },
+    options: {
+      en: ["To charge (a battery/device)", "To repair", "To download", "To turn off"],
+      th: ["ชาร์จแบตเตอรี่", "ซ่อมแซม", "ดาวน์โหลด", "ปิดเครื่อง"]
+    },
+    note: {
+      en: "充電 (じゅうでん) = charging. A charger or power bank is 充電器 (じゅうでんき)!",
+      th: "充電 (จูเด็น) แปลว่าการชาร์จไฟ ส่วนสายชาร์จหรือพาวเวอร์แบงก์เรียกว่า 充電器 (จูเด็นกิ)"
+    }
+  },
+  {
+    id: "ak6",
+    stopId: "akihabara",
+    level: "N4",
+    type: "vocab",
+    scene: {
+      en: "You tell the clerk your headphones broke.",
+      th: "คุณบอกพนักงานว่าหูฟังเสีย"
+    },
+    jp: "壊[こわ]れました。",
+    romaji: "kowaremashita.",
+    meaning: { en: "It broke / is broken.", th: "มันพัง / เสียไปแล้ว" },
+    options: {
+      en: ["It broke / is broken.", "It is sold out.", "It got lost.", "It is on sale."],
+      th: ["มันพัง / เสียไปแล้ว", "สินค้าหมดแล้ว", "ทำหายไปแล้ว", "กำลังลดราคา"]
+    },
+    note: {
+      en: "壊れる (こわれる) is intransitive ('something breaks by itself'), while 壊す (こわす) is transitive ('someone breaks something').",
+      th: "壊れる เป็นอกรรมกริยา (พังเอง/เสียเอง) ส่วน 壊す เป็นสกรรมกริยา (คนทำพัง)"
+    }
+  },
+  {
+    id: "ak7",
+    stopId: "akihabara",
+    level: "N4",
+    type: "builder",
+    scene: {
+      en: "Say that this Japanese game is a little hard to understand.",
+      th: "บอกว่าเกมภาษาญี่ปุ่นนี้เข้าใจยากนิดหน่อย"
+    },
+    meaning: { en: "This game is a little hard to understand.", th: "เกมนี้เข้าใจยากนิดหน่อย" },
+    tiles: ["このゲームは", "少[すこ]し", "分[わ]かりにくいです。"],
+    distractors: ["分[わ]かりやすいです。", "を"],
+    fullJp: "このゲームは少[すこ]し分[わ]かりにくいです。",
+    romaji: "kono geemu wa sukoshi wakarinikui desu.",
+    note: {
+      en: "分かります → 分かりにくい (hard to understand) vs 分かりやすい (easy to understand)!",
+      th: "分かります → 分かりにくい (เข้าใจยาก) ตรงข้ามกับ 分かりやすい (เข้าใจง่าย)"
+    }
+  },
+  {
+    id: "ak8",
+    stopId: "akihabara",
+    level: "N4",
+    type: "vocab",
+    scene: {
+      en: "The clerk explains a useful feature of the pocket translator.",
+      th: "พนักงานบอกว่าเครื่องแปลภาษาพกพานี้สะดวกมาก"
+    },
+    jp: "とても便利[べんり]です。",
+    romaji: "totemo benri desu.",
+    meaning: { en: "It is very convenient.", th: "สะดวกสบายมาก" },
+    options: {
+      en: ["It is very convenient.", "It is very heavy.", "It is very noisy.", "It is very dangerous."],
+      th: ["สะดวกสบายมาก", "หนักมาก", "เสียงดังมาก", "อันตรายมาก"]
+    },
+    note: {
+      en: "便利 (べんり, convenient) is a na-adjective. Its opposite is 不便 (ふべん, inconvenient).",
+      th: "便利 (เบ็นริ = สะดวก) เป็นคำคุณศัพท์กลุ่ม な คำตรงข้ามคือ 不便 (ฟุเบ็น = ไม่สะดวก)"
+    }
+  },
+
+  // ==========================================
+  // STOP 9: TOKYO TOWER (N4)
+  // ==========================================
+  {
+    id: "t1",
+    stopId: "tower",
+    level: "N4",
+    type: "grammar",
+    scene: {
+      en: "Looking out over the glowing skyline, you share your opinion.",
+      th: "มองออกไปเห็นวิวแสงไฟโตเกียวยามค่ำ คุณเลยออกความเห็นว่าวิวสวยมาก"
+    },
+    sentenceBefore: "東京[とうきょう]の夜景[やけい]はきれいだ",
+    sentenceAfter: "思[おも]います。",
+    answer: "と",
+    choices: ["と", "が", "に", "で"],
+    fullJp: "東京[とうきょう]の夜景[やけい]はきれいだと思[おも]います。",
+    romaji: "Toukyou no yakei wa kirei da to omoimasu.",
+    meaning: { en: "I think Tokyo's night view is beautiful.", th: "ฉันคิดว่าวิวกลางคืนของโตเกียวสวยมาก" },
+    note: {
+      en: "Plain form + と思います expresses your opinion ('I think that...'). With na-adjectives & nouns, add だ before と!",
+      th: "รูปธรรมดา + と思います ใช้บอกความคิดเห็นว่า 'ฉันคิดว่า...' (ถ้าลงท้ายด้วยคำคุณศัพท์ な หรือคำนาม ต้องเติม だ ก่อน と)"
+    }
+  },
+  {
+    id: "t2",
+    stopId: "tower",
+    level: "N4",
+    type: "grammar",
+    scene: {
+      en: "Even though it's winter, tonight feels surprisingly warm.",
+      th: "ทั้ง ๆ ที่เป็นฤดูหนาว แต่คืนนี้อากาศกลับอุ่นอย่างน่าประหลาดใจ"
+    },
+    sentenceBefore: "冬[ふゆ]な",
+    sentenceAfter: "、今夜[こんや]は暖[あたた]かいですね。",
+    answer: "のに",
+    choices: ["のに", "ので", "から", "より"],
+    fullJp: "冬[ふゆ]なのに、今夜[こんや]は暖[あたた]かいですね。",
+    romaji: "fuyu na noni, konya wa atatakai desu ne.",
+    meaning: { en: "Even though it's winter, tonight is warm!", th: "ทั้ง ๆ ที่เป็นฤดูหนาว คืนนี้อากาศอุ่นจังเลยนะ" },
+    note: {
+      en: "〜のに means 'even though / despite' (often with surprise or mild disappointment). Noun/na-adj + なのに.",
+      th: "〜のに แปลว่า 'ทั้ง ๆ ที่...' มักแฝงความประหลาดใจหรือผิดคาด (คำนาม/คุณศัพท์ な ใช้ なのに)"
+    }
+  },
+  {
+    id: "t3",
+    stopId: "tower",
+    level: "N4",
+    type: "grammar",
+    scene: {
+      en: "Looking at the dark clouds rolling in, the guide says it looks like rain.",
+      th: "มองดูเมฆครึ้มที่ลอยเข้ามา ไกด์บอกว่าดูท่าทางฝนกำลังจะตก"
+    },
+    sentenceBefore: "もうすぐ雨[あめ]が降[ふ]り",
+    sentenceAfter: "です。",
+    answer: "そう",
+    choices: ["そう", "よう", "つもり", "はず"],
+    fullJp: "もうすぐ雨[あめ]が降[ふ]りそうです。",
+    romaji: "mou sugu ame ga furisou desu.",
+    meaning: { en: "It looks like it's about to rain soon.", th: "ดูท่าทางอีกเดี๋ยวฝนจะตกแล้ว" },
+    note: {
+      en: "Verb ます-stem + そうです means 'looks like it's about to [verb]' based on visual evidence right now!",
+      th: "กริยาตัด ます + そうです แปลว่า 'ดูท่าทางเหมือนกำลังจะ...' โดยคาดเดาจากสิ่งที่เห็นตรงหน้า"
+    }
+  },
+  {
+    id: "t4",
+    stopId: "tower",
+    level: "N4",
+    type: "grammar",
+    scene: {
+      en: "The guide says the weather will probably be clear tomorrow.",
+      th: "ไกด์บอกว่าพรุ่งนี้อากาศน่าจะแจ่มใสนะ"
+    },
+    sentenceBefore: "明日[あした]は晴[は]れる",
+    sentenceAfter: "。",
+    answer: "でしょう",
+    choices: ["でしょう", "てはいけません", "ながら", "ばかり"],
+    fullJp: "明日[あした]は晴[は]れるでしょう。",
+    romaji: "ashita wa hareru deshou.",
+    meaning: { en: "It will probably be sunny tomorrow.", th: "พรุ่งนี้อากาศน่าจะแจ่มใสนะ" },
+    note: {
+      en: "Plain form + でしょう means 'probably / I expect that...' (polite; casual equivalent is だろう).",
+      th: "รูปธรรมดา + でしょう แปลว่า 'น่าจะ... / คงจะ...' ใช้คาดการณ์อย่างสุภาพ (รูปกันเองคือ だろう)"
+    }
+  },
+  {
+    id: "t5",
+    stopId: "tower",
+    level: "N4",
+    type: "vocab",
+    scene: {
+      en: "You look out from the main observation deck.",
+      th: "คุณมองวิวเมืองจากจุดชมวิวบนหอคอย"
+    },
+    jp: "景色[けしき]がすばらしいです。",
+    romaji: "keshiki ga subarashii desu.",
+    meaning: { en: "The scenery is wonderful.", th: "ทิวทัศน์ยอดเยี่ยมมาก" },
+    options: {
+      en: [
+        "The scenery is wonderful.",
+        "The elevator is very fast.",
+        "The wind is too strong.",
+        "The tower is very old."
+      ],
+      th: [
+        "ทิวทัศน์ยอดเยี่ยมมาก",
+        "ลิฟต์เร็วมาก",
+        "ลมแรงเกินไป",
+        "หอคอยเก่าแก่มาก"
+      ]
+    },
+    note: {
+      en: "景色 (けしき) = scenery/view. すばらしい = wonderful/magnificent!",
+      th: "景色 (เคะชิกิ) แปลว่า ทิวทัศน์/วิว ส่วน すばらしい แปลว่า ยอดเยี่ยม/งดงามมาก"
+    }
+  },
+  {
+    id: "t6",
+    stopId: "tower",
+    level: "N4",
+    type: "builder",
+    scene: {
+      en: "Report what the guide said: 'The guide said it's 333 meters tall.'",
+      th: "เล่าต่อว่า 'ไกด์บอกว่าสูง 333 เมตร'"
+    },
+    meaning: { en: "The guide said it is 333 meters.", th: "ไกด์บอกว่าสูง 333 เมตร" },
+    tiles: ["ガイドは", "333メートルだと", "言[い]いました。"],
+    distractors: ["思[おも]いました。", "を"],
+    fullJp: "ガイドは333メートルだと言[い]いました。",
+    romaji: "gaido wa sanbyaku-sanjuu-san meetoru da to iimashita.",
+    note: {
+      en: "[Plain quote] + と言いました reports what someone said ('said that...').",
+      th: "[ประโยครูปธรรมดา] + と言いました ใช้เล่าคำพูดของคนอื่น แปลว่า 'พูดว่า...'"
+    }
+  },
+  {
+    id: "t7",
+    stopId: "tower",
+    level: "N4",
+    type: "vocab",
+    scene: {
+      en: "The guide says Mount Fuji is visible on clear mornings.",
+      th: "ไกด์บอกว่าในตอนเช้าที่อากาศแจ่มใสจะสามารถมองเห็นภูเขาไฟฟูจิได้"
+    },
+    jp: "富士山[ふじさん]が見[み]えます。",
+    romaji: "Fujisan ga miemasu.",
+    meaning: { en: "Mount Fuji is visible / can be seen.", th: "มองเห็นภูเขาไฟฟูจิ" },
+    options: {
+      en: [
+        "Mount Fuji is visible / can be seen.",
+        "I climbed Mount Fuji.",
+        "Mount Fuji is very far.",
+        "I drew Mount Fuji."
+      ],
+      th: [
+        "มองเห็นภูเขาไฟฟูจิ",
+        "ฉันปีนภูเขาไฟฟูจิ",
+        "ภูเขาไฟฟูจิอยู่ไกลมาก",
+        "ฉันวาดรูปภูเขาไฟฟูจิ"
+      ]
+    },
+    note: {
+      en: "見える (みえる) means something naturally comes into view ('is visible'). Pair it with が: 富士山が見えます!",
+      th: "見える แปลว่า 'มองเห็นได้เองตามธรรมชาติ' (ต่างจาก 見られる ที่แปลว่ามีโอกาสได้ดู) ใช้คู่กับคำช่วย が"
+    }
+  },
+  {
+    id: "t8",
+    stopId: "tower",
+    level: "N4",
+    type: "builder",
+    scene: {
+      en: "Tell the guide: 'I think Japanese is interesting.'",
+      th: "บอกไกด์ว่า 'ฉันคิดว่าภาษาญี่ปุ่นน่าสนใจมาก'"
+    },
+    meaning: { en: "I think Japanese is interesting.", th: "ฉันคิดว่าภาษาญี่ปุ่นน่าสนใจ" },
+    tiles: ["日本語[にほんご]は", "おもしろいと", "思[おも]います。"],
+    distractors: ["おもしろいだと", "言[い]います。"],
+    fullJp: "日本語[にほんご]はおもしろいと思[おも]います。",
+    romaji: "Nihongo wa omoshiroi to omoimasu.",
+    note: {
+      en: "With i-adjectives (おもしろい), connect directly to と思います—never add だ after an i-adjective!",
+      th: "คำคุณศัพท์กลุ่ม い (เช่น おもしろい) เชื่อมกับ と思います ได้เลย ห้ามเติม だ หลังคำคุณศัพท์กลุ่ม い เด็ดขาด!"
     }
   }
 ];

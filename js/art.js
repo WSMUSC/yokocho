@@ -380,6 +380,150 @@ export function renderStopScene(stopId) {
         </svg>
       `;
 
+    case "cafe":
+      return `
+        <svg class="scene-svg" viewBox="0 0 480 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="cBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E1720"/>
+              <stop offset="100%" stop-color="#33231D"/>
+            </linearGradient>
+            <radialGradient id="cLamp" cx="50%" cy="38%" r="48%">
+              <stop offset="0%" stop-color="#FFD48A" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#33231D" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="480" height="180" fill="url(#cBg)"/>
+          <rect width="480" height="180" fill="url(#cLamp)"/>
+          <!-- Warm kissaten wooden facade -->
+          <rect x="62" y="28" width="356" height="140" rx="8" fill="#462D22" stroke="#6B4635" stroke-width="2"/>
+          <!-- Large glowing café window -->
+          <rect x="86" y="48" width="212" height="104" rx="6" fill="#FBE0AE" opacity="0.88"/>
+          <!-- Pendant lamps inside -->
+          <line x1="146" y1="48" x2="146" y2="74" stroke="#3B241A" stroke-width="2"/>
+          <path d="M132 76 Q146 66 160 76 Z" fill="#D48A5C"/>
+          <line x1="238" y1="48" x2="238" y2="74" stroke="#3B241A" stroke-width="2"/>
+          <path d="M224 76 Q238 66 252 76 Z" fill="#D48A5C"/>
+          <!-- Steaming coffee cup silhouette on counter -->
+          <rect x="174" y="114" width="34" height="24" rx="4" fill="#3B241A"/>
+          <path d="M208 119 C216 119, 216 132, 208 132" fill="none" stroke="#3B241A" stroke-width="3"/>
+          <path d="M185 108 Q181 98 188 90 M197 108 Q202 98 195 90" fill="none" stroke="#A6653E" stroke-width="2" stroke-linecap="round"/>
+          <!-- Vintage wooden signboard -->
+          <rect x="318" y="54" width="76" height="92" rx="6" fill="#231817" stroke="#D9A05B" stroke-width="2"/>
+          <text x="356" y="92" text-anchor="middle" font-family="'Shippori Mincho', serif" font-size="22" font-weight="700" fill="#F8D9A0">珈</text>
+          <text x="356" y="122" text-anchor="middle" font-family="'Shippori Mincho', serif" font-size="22" font-weight="700" fill="#F8D9A0">琲</text>
+        </svg>
+      `;
+
+    case "asakusa":
+      return `
+        <svg class="scene-svg" viewBox="0 0 480 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="aSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#141326"/>
+              <stop offset="70%" stop-color="#321F30"/>
+              <stop offset="100%" stop-color="#4A2424"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="180" fill="url(#aSky)"/>
+          <!-- Curved Senso-ji Kaminarimon temple roof -->
+          <path d="M40 58 Q240 22 440 58 L412 72 Q240 48 68 72 Z" fill="#181A28" stroke="#D9A05B" stroke-opacity="0.4" stroke-width="1.5"/>
+          <!-- Vermilion temple pillars & beams -->
+          <rect x="92" y="66" width="296" height="14" fill="#C93A2B"/>
+          <rect x="108" y="76" width="22" height="104" fill="#C93A2B"/>
+          <rect x="350" y="76" width="22" height="104" fill="#C93A2B"/>
+          <!-- Iconic giant Kaminarimon Lantern -->
+          <circle cx="240" cy="118" r="56" fill="#E85D4A" opacity="0.28"/>
+          <rect x="212" y="74" width="56" height="9" rx="3" fill="#18161F" stroke="#F5C06B" stroke-width="1.5"/>
+          <ellipse cx="240" cy="118" rx="44" ry="40" fill="#E04638" stroke="#8C1E16" stroke-width="2"/>
+          <path d="M198 106 Q240 114 282 106 M197 128 Q240 136 283 128" fill="none" stroke="#8C1E16" stroke-width="1.5" opacity="0.55"/>
+          <text x="240" y="116" text-anchor="middle" font-family="'Shippori Mincho', serif" font-size="22" font-weight="700" fill="#FFF5E1">雷</text>
+          <text x="240" y="140" text-anchor="middle" font-family="'Shippori Mincho', serif" font-size="22" font-weight="700" fill="#FFF5E1">門</text>
+          <rect x="216" y="155" width="48" height="8" rx="3" fill="#18161F" stroke="#F5C06B" stroke-width="1.5"/>
+        </svg>
+      `;
+
+    case "akihabara":
+      return `
+        <svg class="scene-svg" viewBox="0 0 480 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="akSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0C1328"/>
+              <stop offset="100%" stop-color="#19284C"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="180" fill="url(#akSky)"/>
+          <!-- Electric town buildings -->
+          <g fill="#121A32" stroke="#284273" stroke-width="1.5">
+            <rect x="22" y="24" width="102" height="156"/>
+            <rect x="142" y="38" width="112" height="142"/>
+            <rect x="272" y="18" width="104" height="162"/>
+            <rect x="392" y="42" width="72" height="138"/>
+          </g>
+          <!-- Bright electric neon signs -->
+          <g font-family="'Noto Sans JP', sans-serif" font-weight="700" text-anchor="middle">
+            <rect x="38" y="38" width="70" height="44" rx="5" fill="#38A3E8"/>
+            <text x="73" y="67" font-size="20" fill="#FFF">電気</text>
+
+            <rect x="158" y="54" width="80" height="38" rx="5" fill="#FF5F7E"/>
+            <text x="198" y="79" font-size="16" fill="#FFF">ゲーム</text>
+
+            <rect x="288" y="32" width="32" height="96" rx="5" fill="#F5C044"/>
+            <text x="304" y="58" font-size="16" fill="#141828">秋</text>
+            <text x="304" y="84" font-size="16" fill="#141828">葉</text>
+            <text x="304" y="110" font-size="16" fill="#141828">原</text>
+
+            <rect x="332" y="50" width="30" height="68" rx="5" fill="#5CE1D3"/>
+            <text x="347" y="78" font-size="14" fill="#0F1728">免</text>
+            <text x="347" y="102" font-size="14" fill="#0F1728">税</text>
+          </g>
+          <!-- Glowing arcade marquee bar -->
+          <rect x="0" y="146" width="480" height="34" fill="#0E1426"/>
+          <line x1="0" y1="146" x2="480" y2="146" stroke="#38A3E8" stroke-width="2.5" opacity="0.8"/>
+        </svg>
+      `;
+
+    case "tower":
+      return `
+        <svg class="scene-svg" viewBox="0 0 480 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="tSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0E1326"/>
+              <stop offset="62%" stop-color="#282342"/>
+              <stop offset="100%" stop-color="#4A2838"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="180" fill="url(#tSky)"/>
+          <!-- Stars & Moon -->
+          <circle cx="96" cy="44" r="20" fill="#FCE5B6" opacity="0.9"/>
+          <g fill="#FFF3D6" opacity="0.65">
+            <circle cx="170" cy="28" r="1.4"/><circle cx="345" cy="34" r="1.5"/>
+            <circle cx="408" cy="52" r="1.2"/><circle cx="52" cy="76" r="1.2"/>
+          </g>
+          <!-- Tokyo Tower warm glow -->
+          <ellipse cx="240" cy="112" rx="74" ry="62" fill="#FF6B4A" opacity="0.24"/>
+          <!-- Iconic Tokyo Tower silhouette (red & white bands) -->
+          <line x1="240" y1="14" x2="240" y2="42" stroke="#FFF6E5" stroke-width="3"/>
+          <polygon points="240,36 226,112 254,112" fill="#FF5A3C"/>
+          <polygon points="233,72 247,72 250,86 230,86" fill="#FFF4E0"/>
+          <!-- Main observation deck -->
+          <rect x="218" y="96" width="44" height="14" rx="2" fill="#FFF4E0" stroke="#D9453A" stroke-width="2"/>
+          <!-- Tower legs -->
+          <path d="M224 110 L186 180 L208 180 L226 144 Q240 132 254 144 L272 180 L294 180 L256 110 Z" fill="#FF5A3C"/>
+          <!-- Distant Tokyo skyline -->
+          <g fill="#121524">
+            <rect x="0" y="132" width="132" height="48"/>
+            <rect x="348" y="124" width="132" height="56"/>
+            <rect x="64" y="106" width="46" height="74"/>
+            <rect x="372" y="98" width="52" height="82"/>
+          </g>
+          <g fill="#F8C957" opacity="0.55">
+            <rect x="74" y="116" width="6" height="6"/><rect x="88" y="116" width="6" height="6"/>
+            <rect x="384" y="110" width="6" height="6"/><rect x="400" y="110" width="6" height="6"/>
+          </g>
+        </svg>
+      `;
+
     case "onsen":
     default:
       return `
@@ -454,7 +598,7 @@ export function renderTokyoMapSvg(mapFilter = "all") {
   const bridgeDim = mapFilter === "all" ? "0.7" : "0.22";
 
   return `
-    <svg class="tokyo-map-svg" viewBox="0 0 820 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg class="tokyo-map-svg" viewBox="0 0 820 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="mapBg" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#14192B"/>
@@ -467,12 +611,14 @@ export function renderTokyoMapSvg(mapFilter = "all") {
         </linearGradient>
         <linearGradient id="n5Route" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stop-color="#38B6A8"/>
-          <stop offset="50%" stop-color="#4F8EF7"/>
-          <stop offset="100%" stop-color="#E85D4A"/>
+          <stop offset="30%" stop-color="#4F8EF7"/>
+          <stop offset="65%" stop-color="#D48A5C"/>
+          <stop offset="100%" stop-color="#E0533C"/>
         </linearGradient>
         <linearGradient id="n4Route" x1="1" y1="0" x2="0" y2="0">
           <stop offset="0%" stop-color="#D94E5A"/>
-          <stop offset="50%" stop-color="#9B6BFF"/>
+          <stop offset="32%" stop-color="#38A3E8"/>
+          <stop offset="68%" stop-color="#9B6BFF"/>
           <stop offset="100%" stop-color="#E5A13E"/>
         </linearGradient>
         <filter id="routeGlow" x="-20%" y="-20%" width="140%" height="140%">
@@ -485,64 +631,63 @@ export function renderTokyoMapSvg(mapFilter = "all") {
       </defs>
 
       <!-- Parchment-indigo base -->
-      <rect width="820" height="430" fill="url(#mapBg)"/>
+      <rect width="820" height="480" fill="url(#mapBg)"/>
 
       <!-- Subtle Tokyo city block grid -->
       <g stroke="#F5DFBA" stroke-opacity="0.045" stroke-width="1">
-        <line x1="0" y1="86" x2="820" y2="86"/>
-        <line x1="0" y1="172" x2="820" y2="172"/>
-        <line x1="0" y1="258" x2="820" y2="258"/>
-        <line x1="0" y1="344" x2="820" y2="344"/>
-        <line x1="164" y1="0" x2="164" y2="430"/>
-        <line x1="328" y1="0" x2="328" y2="430"/>
-        <line x1="492" y1="0" x2="492" y2="430"/>
-        <line x1="656" y1="0" x2="656" y2="430"/>
+        <line x1="0" y1="96" x2="820" y2="96"/>
+        <line x1="0" y1="192" x2="820" y2="192"/>
+        <line x1="0" y1="288" x2="820" y2="288"/>
+        <line x1="0" y1="384" x2="820" y2="384"/>
+        <line x1="164" y1="0" x2="164" y2="480"/>
+        <line x1="328" y1="0" x2="328" y2="480"/>
+        <line x1="492" y1="0" x2="492" y2="480"/>
+        <line x1="656" y1="0" x2="656" y2="480"/>
       </g>
 
       <!-- Sumida River & Tokyo Bay water feature -->
-      <path d="M740 -10 C705 70, 760 155, 735 245 C715 315, 765 375, 830 410 L830 -10 Z" fill="url(#bayWater)"/>
-      <path d="M520 440 C585 385, 680 390, 830 335 L830 440 Z" fill="url(#bayWater)" opacity="0.85"/>
-      <path d="M740 -10 C705 70, 760 155, 735 245 C715 315, 765 375, 830 410" fill="none" stroke="#5CE1D3" stroke-opacity="0.18" stroke-width="2"/>
+      <path d="M752 -10 C724 84, 770 175, 748 272 C730 345, 772 415, 830 455 L830 -10 Z" fill="url(#bayWater)"/>
+      <path d="M510 490 C585 430, 685 435, 830 380 L830 490 Z" fill="url(#bayWater)" opacity="0.85"/>
+      <path d="M752 -10 C724 84, 770 175, 748 272 C730 345, 772 415, 830 455" fill="none" stroke="#5CE1D3" stroke-opacity="0.18" stroke-width="2"/>
 
       <!-- Meiji Shrine / Yoyogi green forest park patch -->
-      <ellipse cx="615" cy="296" rx="92" ry="62" fill="#1F3B34" opacity="0.55"/>
-      <ellipse cx="645" cy="322" rx="64" ry="40" fill="#254A3F" opacity="0.45"/>
+      <ellipse cx="695" cy="312" rx="86" ry="56" fill="#1F3B34" opacity="0.55"/>
 
       <!-- Onsen hot-spring hills patch (west) -->
-      <path d="M-10 250 Q95 215 190 265 Q235 295 210 365 Q120 410 -10 380 Z" fill="#2B2336" opacity="0.55"/>
+      <path d="M-10 278 Q92 246 175 292 Q212 325 186 392 Q112 435 -10 410 Z" fill="#2B2336" opacity="0.55"/>
 
       <!-- Stylized Mount Fuji watermark on western horizon -->
-      <g opacity="0.22" transform="translate(26, 20)">
-        <path d="M12 68 L62 18 L76 18 L126 68 Z" fill="#7D8EC2"/>
-        <path d="M62 18 L76 18 L89 31 L79 28 L72 34 L65 29 L56 34 L49 28 Z" fill="#FFF4DE"/>
+      <g opacity="0.2" transform="translate(18, 16)">
+        <path d="M10 64 L56 16 L68 16 L114 64 Z" fill="#7D8EC2"/>
+        <path d="M56 16 L68 16 L80 28 L71 25 L65 31 L58 26 L50 31 L44 25 Z" fill="#FFF4DE"/>
       </g>
 
       <!-- Traditional stylized map clouds -->
       <g fill="#F5DFBA" opacity="0.06">
-        <rect x="215" y="185" width="96" height="9" rx="4.5"/>
-        <rect x="242" y="193" width="84" height="7" rx="3.5"/>
-        <rect x="465" y="196" width="110" height="9" rx="4.5"/>
-        <rect x="498" y="204" width="76" height="7" rx="3.5"/>
+        <rect x="200" y="216" width="106" height="9" rx="4.5"/>
+        <rect x="232" y="224" width="84" height="7" rx="3.5"/>
+        <rect x="478" y="224" width="112" height="9" rx="4.5"/>
+        <rect x="512" y="232" width="76" height="7" rx="3.5"/>
       </g>
 
       <!-- Compass rose (North / 北) -->
-      <g transform="translate(768, 52)" opacity="0.72">
-        <circle cx="0" cy="0" r="22" fill="#141827" stroke="#D9A05B" stroke-width="1.2" stroke-opacity="0.6"/>
-        <polygon points="0,-16 4,-2 0,-6 -4,-2" fill="#E85D4A"/>
-        <polygon points="0,16 4,2 0,6 -4,2" fill="#7E869E"/>
-        <text x="0" y="4" text-anchor="middle" font-family="'Shippori Mincho', serif" font-size="11" font-weight="700" fill="#F8C957">北</text>
+      <g transform="translate(778, 42)" opacity="0.82">
+        <circle cx="0" cy="0" r="20" fill="#141827" stroke="#D9A05B" stroke-width="1.2" stroke-opacity="0.65"/>
+        <polygon points="0,-15 4,-3 0,-6 -4,-3" fill="#E85D4A"/>
+        <polygon points="0,15 4,3 0,6 -4,3" fill="#7E869E"/>
+        <text x="0" y="4" text-anchor="middle" font-family="'Shippori Mincho', serif" font-size="10" font-weight="700" fill="#F8C957">北</text>
       </g>
 
       <!-- Map Title Cartouche -->
-      <g transform="translate(22, 355)" opacity="0.82">
-        <rect x="0" y="0" width="118" height="48" rx="8" fill="#111524" stroke="#D9A05B" stroke-opacity="0.45" stroke-width="1.2"/>
-        <text x="59" y="22" text-anchor="middle" font-family="'Shippori Mincho', serif" font-size="14" font-weight="700" fill="#F7EFE0" letter-spacing="2">東京横丁図</text>
-        <text x="59" y="38" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-size="9" fill="#A7AEC4" letter-spacing="1">N5 → N4 LINE</text>
+      <g transform="translate(18, 412)" opacity="0.86">
+        <rect x="0" y="0" width="124" height="48" rx="8" fill="#111524" stroke="#D9A05B" stroke-opacity="0.45" stroke-width="1.2"/>
+        <text x="62" y="22" text-anchor="middle" font-family="'Shippori Mincho', serif" font-size="14" font-weight="700" fill="#F7EFE0" letter-spacing="2">東京横丁図</text>
+        <text x="62" y="38" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-size="9" fill="#A7AEC4" letter-spacing="1">10 STOPS · N5–N4</text>
       </g>
 
-      <!-- N5 Line Path: Konbini (148,116) -> Shinjuku (410,96) -> Izakaya (668,142) -->
+      <!-- N5 Line Path (Stops 1 -> 5): (100,108) -> (262,82) -> (425,134) -> (580,88) -> (720,148) -->
       <path
-        d="M 148 116 C 245 78, 315 80, 410 96 C 508 112, 585 110, 668 142"
+        d="M 100 108 C 168 78, 205 74, 262 82 C 330 92, 362 138, 425 134 C 488 130, 520 82, 580 88 C 640 94, 678 122, 720 148"
         fill="none"
         stroke="url(#n5Route)"
         stroke-width="6"
@@ -551,7 +696,7 @@ export function renderTokyoMapSvg(mapFilter = "all") {
         filter="url(#routeGlow)"
       />
       <path
-        d="M 148 116 C 245 78, 315 80, 410 96 C 508 112, 585 110, 668 142"
+        d="M 100 108 C 168 78, 205 74, 262 82 C 330 92, 362 138, 425 134 C 488 130, 520 82, 580 88 C 640 94, 678 122, 720 148"
         fill="none"
         stroke="#FFF7E8"
         stroke-width="1.5"
@@ -559,9 +704,9 @@ export function renderTokyoMapSvg(mapFilter = "all") {
         opacity="${n5Dim}"
       />
 
-      <!-- Connecting scenic alley bridge: Izakaya (668,142) -> Meiji Shrine (632,306) -->
+      <!-- Connecting scenic alley bridge: Asakusa (720,148) -> Meiji Shrine (712,315) -->
       <path
-        d="M 668 142 C 712 205, 695 268, 632 306"
+        d="M 720 148 C 765 206, 762 268, 712 315"
         fill="none"
         stroke="#E59866"
         stroke-width="4"
@@ -570,9 +715,9 @@ export function renderTokyoMapSvg(mapFilter = "all") {
         opacity="${bridgeDim}"
       />
 
-      <!-- N4 Line Path: Meiji Shrine (632,306) -> Shibuya (385,332) -> Onsen (164,296) -->
+      <!-- N4 Line Path (Stops 6 -> 10): (712,315) -> (566,372) -> (412,318) -> (262,376) -> (108,320) -->
       <path
-        d="M 632 306 C 542 350, 468 345, 385 332 C 296 318, 232 315, 164 296"
+        d="M 712 315 C 652 362, 616 378, 566 372 C 504 364, 468 314, 412 318 C 354 322, 316 382, 262 376 C 204 370, 158 340, 108 320"
         fill="none"
         stroke="url(#n4Route)"
         stroke-width="6"
@@ -581,7 +726,7 @@ export function renderTokyoMapSvg(mapFilter = "all") {
         filter="url(#routeGlow)"
       />
       <path
-        d="M 632 306 C 542 350, 468 345, 385 332 C 296 318, 232 315, 164 296"
+        d="M 712 315 C 652 362, 616 378, 566 372 C 504 364, 468 314, 412 318 C 354 322, 316 382, 262 376 C 204 370, 158 340, 108 320"
         fill="none"
         stroke="#FFF7E8"
         stroke-width="1.5"
@@ -591,11 +736,11 @@ export function renderTokyoMapSvg(mapFilter = "all") {
 
       <!-- Line labels along tracks -->
       <g font-family="'Noto Sans JP', sans-serif" font-size="11" font-weight="700">
-        <rect x="242" y="64" width="66" height="20" rx="10" fill="#131828" stroke="#38B6A8" stroke-opacity="0.7" opacity="${n5Dim}"/>
-        <text x="275" y="78" text-anchor="middle" fill="#6CE5D7" opacity="${n5Dim}">N5 LINE</text>
+        <rect x="204" y="196" width="76" height="20" rx="10" fill="#131828" stroke="#38B6A8" stroke-opacity="0.7" opacity="${n5Dim}"/>
+        <text x="242" y="210" text-anchor="middle" fill="#6CE5D7" opacity="${n5Dim}">N5 LINE</text>
 
-        <rect x="468" y="346" width="66" height="20" rx="10" fill="#131828" stroke="#9B6BFF" stroke-opacity="0.7" opacity="${n4Dim}"/>
-        <text x="501" y="360" text-anchor="middle" fill="#C9ADFF" opacity="${n4Dim}">N4 LINE</text>
+        <rect x="540" y="226" width="76" height="20" rx="10" fill="#131828" stroke="#9B6BFF" stroke-opacity="0.7" opacity="${n4Dim}"/>
+        <text x="578" y="240" text-anchor="middle" fill="#C9ADFF" opacity="${n4Dim}">N4 LINE</text>
       </g>
     </svg>
   `;

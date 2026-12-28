@@ -43,12 +43,16 @@ const appState = {
 };
 
 const STOP_MAP_COORDS = {
-  konbini: { x: 18.0, y: 27.0 },
-  station: { x: 50.0, y: 22.3 },
-  izakaya: { x: 81.5, y: 33.0 },
-  shrine: { x: 77.1, y: 71.2 },
-  shibuya: { x: 47.0, y: 77.2 },
-  onsen: { x: 20.0, y: 68.8 }
+  konbini: { x: 12.2, y: 22.5 },
+  station: { x: 32.0, y: 17.1 },
+  cafe: { x: 51.8, y: 27.9 },
+  izakaya: { x: 70.7, y: 18.3 },
+  asakusa: { x: 87.8, y: 30.8 },
+  shrine: { x: 86.8, y: 65.6 },
+  akihabara: { x: 69.0, y: 77.5 },
+  shibuya: { x: 50.2, y: 66.3 },
+  tower: { x: 32.0, y: 78.3 },
+  onsen: { x: 13.2, y: 66.7 }
 };
 
 const rootEl = document.getElementById("app");
