@@ -1,6 +1,6 @@
 import { STOPS, ITEMS } from "./data.js";
 import { UI_STRINGS } from "./i18n.js";
-import { renderHeroArt, renderStopScene, renderSakuraLayer } from "./art.js";
+import { renderHeroArt, renderStopScene, renderSakuraLayer, renderTokyoMapSvg } from "./art.js";
 import {
   loadSave,
   persistSave,
@@ -32,12 +32,23 @@ let save = loadSave();
 const appState = {
   view: "map", // 'map' | 'play' | 'results' | 'notebook' | 'stamps'
   mapFilter: "all", // 'all' | 'N5' | 'N4'
+  mapDisplay: "map", // 'map' | 'cards'
+  selectedStopId: "konbini",
   notebookFilter: "all", // 'all' | 'weak' | 'mastered' | 'vocab' | 'grammar' | 'builder'
   run: null,
   syncModalOpen: false,
   syncBusy: false,
   syncMessage: "",
   syncError: ""
+};
+
+const STOP_MAP_COORDS = {
+  konbini: { x: 18.0, y: 27.0 },
+  station: { x: 50.0, y: 22.3 },
+  izakaya: { x: 81.5, y: 33.0 },
+  shrine: { x: 77.1, y: 71.2 },
+  shibuya: { x: 47.0, y: 77.2 },
+  onsen: { x: 20.0, y: 68.8 }
 };
 
 const rootEl = document.getElementById("app");
@@ -418,62 +429,118 @@ function renderBottomNav() {
   `;
 }
 
+function renderStopCard(stop, isFeatured = false) {
+  const stamp = save.stamps[stop.id];
+  const mastery = getStopMastery(stop.id);
+  const count = getStopItems(stop.id).length;
+  const tierBadge = stamp?.tier
+    ? `<span class="stamp-mini tier-${stamp.tier}" title="${t("tier" + capitalize(stamp.tier))}">${stop.kanjiMark}</span>`
+    : `<span class="stamp-mini tier-none">${stop.kanjiMark}</span>`;
+
+  return `
+    <article class="stop-card ${isFeatured ? "stop-card-featured" : ""}" style="--stop-color: ${stop.color}; --stop-accent: ${stop.accent};">
+      <div class="stop-scene-banner">
+        ${renderStopScene(stop.id)}
+        <div class="stop-scene-overlay"></div>
+        <div class="noren-tag">
+          <span class="noren-level">${stop.level}</span>
+          <span class="noren-kanji">${stop.stampText}</span>
+        </div>
+        ${tierBadge}
+      </div>
+
+      <div class="stop-card-body">
+        <div class="stop-card-top">
+          <div class="stop-meta">
+            <div class="stop-badges">
+              <span class="jlpt-tag level-${stop.level.toLowerCase()}">${stop.level}</span>
+              <span class="stop-jp">${stop.jpName}</span>
+            </div>
+            <h3 class="stop-title">${localized(stop.name)}</h3>
+            <p class="stop-tagline">${localized(stop.tagline)}</p>
+          </div>
+        </div>
+
+        <div class="stop-card-footer">
+          <div class="mastery-wrap">
+            <div class="mastery-labels">
+              <span>${t("mastery")}</span>
+              <span>${mastery}% · ${count} ${t("questions")}</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${mastery}%"></div>
+            </div>
+          </div>
+          <button class="btn-primary stop-enter-btn" data-action="start-stop" data-stop="${stop.id}">
+            ${stamp?.visits ? t("replayStop") : t("startStop")} →
+          </button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderInteractiveMap(filteredStops) {
+  let selected = getStopById(appState.selectedStopId);
+  if (!selected || !filteredStops.some((s) => s.id === selected.id)) {
+    selected = filteredStops[0] || STOPS[0];
+    appState.selectedStopId = selected.id;
+  }
+
+  const pinsHtml = STOPS.map((stop) => {
+    const pos = STOP_MAP_COORDS[stop.id] || { x: 50, y: 50 };
+    const stamp = save.stamps[stop.id];
+    const isSelected = stop.id === selected.id;
+    const isDimmed = appState.mapFilter !== "all" && stop.level !== appState.mapFilter;
+    const tierCls = stamp?.tier ? `tier-${stamp.tier}` : "tier-none";
+
+    return `
+      <button
+        class="map-pin ${isSelected ? "selected" : ""} ${isDimmed ? "dimmed" : ""} ${tierCls}"
+        style="left: ${pos.x}%; top: ${pos.y}%; --pin-color: ${stop.color}; --pin-accent: ${stop.accent};"
+        data-action="select-stop"
+        data-stop="${stop.id}"
+        aria-label="${localized(stop.name)} (${stop.level})"
+      >
+        <span class="pin-pulse"></span>
+        <span class="pin-node">
+          <span class="pin-order">${stop.order}</span>
+          <span class="pin-kanji">${stop.kanjiMark}</span>
+        </span>
+        <span class="pin-label">
+          <span class="pin-jp">${stop.stampText}</span>
+          <span class="pin-name">${localized(stop.name)}</span>
+        </span>
+      </button>
+    `;
+  }).join("");
+
+  return `
+    <section class="tokyo-map-wrapper">
+      <div class="tokyo-map-board">
+        ${renderTokyoMapSvg(appState.mapFilter)}
+        <div class="map-pins-layer">
+          ${pinsHtml}
+        </div>
+      </div>
+      <div class="map-hint-bar">
+        <span>🏮 ${t("mapTapHint")}</span>
+      </div>
+      <div class="map-selected-preview">
+        ${renderStopCard(selected, true)}
+      </div>
+    </section>
+  `;
+}
+
 function renderMapView() {
   const weakCount = getWeakItems().length;
   const filteredStops = STOPS.filter((s) => appState.mapFilter === "all" || s.level === appState.mapFilter);
 
-  const stopsHtml = filteredStops
-    .map((stop) => {
-      const stamp = save.stamps[stop.id];
-      const mastery = getStopMastery(stop.id);
-      const count = getStopItems(stop.id).length;
-      const tierBadge = stamp?.tier
-        ? `<span class="stamp-mini tier-${stamp.tier}" title="${t("tier" + capitalize(stamp.tier))}">${stop.kanjiMark}</span>`
-        : `<span class="stamp-mini tier-none">${stop.kanjiMark}</span>`;
-
-      return `
-        <article class="stop-card" style="--stop-color: ${stop.color}; --stop-accent: ${stop.accent};">
-          <div class="stop-scene-banner">
-            ${renderStopScene(stop.id)}
-            <div class="stop-scene-overlay"></div>
-            <div class="noren-tag">
-              <span class="noren-level">${stop.level}</span>
-              <span class="noren-kanji">${stop.stampText}</span>
-            </div>
-            ${tierBadge}
-          </div>
-
-          <div class="stop-card-body">
-            <div class="stop-card-top">
-              <div class="stop-meta">
-                <div class="stop-badges">
-                  <span class="jlpt-tag level-${stop.level.toLowerCase()}">${stop.level}</span>
-                  <span class="stop-jp">${stop.jpName}</span>
-                </div>
-                <h3 class="stop-title">${localized(stop.name)}</h3>
-                <p class="stop-tagline">${localized(stop.tagline)}</p>
-              </div>
-            </div>
-
-            <div class="stop-card-footer">
-              <div class="mastery-wrap">
-                <div class="mastery-labels">
-                  <span>${t("mastery")}</span>
-                  <span>${mastery}% · ${count} ${t("questions")}</span>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width: ${mastery}%"></div>
-                </div>
-              </div>
-              <button class="btn-primary stop-enter-btn" data-action="start-stop" data-stop="${stop.id}">
-                ${stamp?.visits ? t("replayStop") : t("startStop")} →
-              </button>
-            </div>
-          </div>
-        </article>
-      `;
-    })
-    .join("");
+  const stopsSectionHtml =
+    appState.mapDisplay === "map"
+      ? renderInteractiveMap(filteredStops)
+      : `<section class="stops-grid">${filteredStops.map((s) => renderStopCard(s, false)).join("")}</section>`;
 
   return `
     <main class="container map-view">
@@ -520,18 +587,26 @@ function renderMapView() {
         </button>
       </section>
 
-      <section class="level-filter-bar">
-        ${["all", "N5", "N4"]
-          .map((lvl) => {
-            const label = lvl === "all" ? t("jlptAll") : lvl === "N5" ? t("levelN5") : t("levelN4");
-            return `<button class="filter-pill ${appState.mapFilter === lvl ? "active" : ""}" data-action="map-filter" data-filter="${lvl}">${label}</button>`;
-          })
-          .join("")}
+      <section class="map-toolbar">
+        <div class="level-filter-bar no-margin">
+          ${["all", "N5", "N4"]
+            .map((lvl) => {
+              const label = lvl === "all" ? t("jlptAll") : lvl === "N5" ? t("levelN5") : t("levelN4");
+              return `<button class="filter-pill ${appState.mapFilter === lvl ? "active" : ""}" data-action="map-filter" data-filter="${lvl}">${label}</button>`;
+            })
+            .join("")}
+        </div>
+        <div class="view-mode-switch" role="group" aria-label="Map display mode">
+          <button class="mode-btn ${appState.mapDisplay === "map" ? "active" : ""}" data-action="map-display" data-mode="map">
+            🗺️ ${t("viewModeMap")}
+          </button>
+          <button class="mode-btn ${appState.mapDisplay === "cards" ? "active" : ""}" data-action="map-display" data-mode="cards">
+            📋 ${t("viewModeCards")}
+          </button>
+        </div>
       </section>
 
-      <section class="stops-grid">
-        ${stopsHtml}
-      </section>
+      ${stopsSectionHtml}
     </main>
   `;
 }
@@ -1053,6 +1128,24 @@ rootEl.addEventListener("click", (e) => {
       appState.mapFilter = target.dataset.filter;
       render();
       break;
+
+    case "map-display":
+      playTap(save.settings.sound);
+      appState.mapDisplay = target.dataset.mode;
+      render();
+      break;
+
+    case "select-stop": {
+      const stopId = target.dataset.stop;
+      if (appState.selectedStopId === stopId) {
+        startStopRun(stopId);
+      } else {
+        playTap(save.settings.sound);
+        appState.selectedStopId = stopId;
+        render();
+      }
+      break;
+    }
 
     case "notebook-filter":
       playTap(save.settings.sound);

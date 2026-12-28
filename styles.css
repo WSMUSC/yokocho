@@ -559,8 +559,253 @@ rt {
   margin-bottom: 16px;
 }
 
+.level-filter-bar.no-margin {
+  margin-bottom: 0;
+}
+
 .level-filter-bar.wrap {
   flex-wrap: wrap;
+}
+
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.view-mode-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+}
+
+.mode-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+}
+
+.mode-btn.active {
+  background: rgba(245, 166, 35, 0.2);
+  color: var(--gold);
+}
+
+/* ==========================================
+   INTERACTIVE TOKYO JOURNEY MAP
+   ========================================== */
+.tokyo-map-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tokyo-map-board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 820 / 430;
+  min-height: 270px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(245, 200, 118, 0.28);
+  box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 241, 214, 0.06);
+  background: #14192B;
+}
+
+.tokyo-map-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.map-pins-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 3;
+  transition: transform 0.18s ease, opacity 0.2s ease;
+}
+
+.map-pin:hover {
+  transform: translate(-50%, -54%) scale(1.06);
+  z-index: 6;
+}
+
+.map-pin.selected {
+  transform: translate(-50%, -54%) scale(1.09);
+  z-index: 7;
+}
+
+.map-pin.dimmed {
+  opacity: 0.3;
+}
+
+.pin-pulse {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--pin-color);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.map-pin.selected .pin-pulse {
+  animation: mapPing 1.9s ease-out infinite;
+}
+
+@keyframes mapPing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.75);
+    opacity: 0;
+  }
+}
+
+.pin-node {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--pin-accent), var(--pin-color));
+  border: 2.5px solid #FFF6E5;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), 0 0 18px color-mix(in srgb, var(--pin-color) 55%, transparent);
+  display: grid;
+  place-items: center;
+}
+
+.map-pin.selected .pin-node {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(248, 201, 87, 0.35), 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+.pin-order {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #11131C;
+  border: 1.5px solid #FFF6E5;
+  color: #FFF6E5;
+  font-size: 0.64rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.pin-kanji {
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #FFF9EE;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  line-height: 1;
+}
+
+.map-pin.tier-bronze .pin-node::after,
+.map-pin.tier-silver .pin-node::after,
+.map-pin.tier-gold .pin-node::after {
+  content: "★";
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #11131C;
+  font-size: 0.65rem;
+  display: grid;
+  place-items: center;
+}
+
+.map-pin.tier-bronze .pin-node::after { color: var(--bronze); border: 1.5px solid var(--bronze); }
+.map-pin.tier-silver .pin-node::after { color: var(--silver); border: 1.5px solid var(--silver); }
+.map-pin.tier-gold .pin-node::after { color: var(--gold); border: 1.5px solid var(--gold); }
+
+.pin-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(14, 17, 27, 0.9);
+  border: 1px solid rgba(255, 241, 214, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+}
+
+.map-pin.selected .pin-label {
+  border-color: var(--gold);
+  background: rgba(20, 24, 38, 0.96);
+}
+
+.pin-jp {
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.15;
+}
+
+.pin-name {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.map-hint-bar {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.stop-card-featured .stop-scene-banner {
+  height: 136px;
+}
+
+@media (max-width: 600px) {
+  .pin-node {
+    width: 36px;
+    height: 36px;
+  }
+
+  .pin-kanji {
+    font-size: 0.98rem;
+  }
+
+  .pin-name {
+    display: none;
+  }
+
+  .pin-label {
+    padding: 2px 6px;
+  }
 }
 
 .filter-pill {

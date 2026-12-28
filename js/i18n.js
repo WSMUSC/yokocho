@@ -84,7 +84,10 @@ export const UI_STRINGS = {
     syncSyncing: "Syncing...",
     syncSuccess: "Synced with private GitHub Gist!",
     syncLastAt: "Last synced:",
-    syncClose: "Close"
+    syncClose: "Close",
+    viewModeMap: "Map",
+    viewModeCards: "Cards",
+    mapTapHint: "Tap any glowing Tokyo stop on the map to preview & visit"
   },
   th: {
     appName: "Yokocho",
@@ -171,6 +174,9 @@ export const UI_STRINGS = {
     syncSyncing: "กำลังซิงก์...",
     syncSuccess: "ซิงก์กับ GitHub Gist ส่วนตัวเรียบร้อย!",
     syncLastAt: "ซิงก์ล่าสุด:",
-    syncClose: "ปิด"
+    syncClose: "ปิด",
+    viewModeMap: "แผนที่",
+    viewModeCards: "การ์ด",
+    mapTapHint: "แตะจุดสถานีบนแผนที่โตเกียวเพื่อดูรายละเอียดและเริ่มเล่น"
   }
 };

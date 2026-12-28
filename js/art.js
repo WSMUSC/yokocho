@@ -447,3 +447,156 @@ export function renderSakuraLayer() {
     </div>
   `;
 }
+
+export function renderTokyoMapSvg(mapFilter = "all") {
+  const n5Dim = mapFilter === "N4" ? "0.22" : "0.95";
+  const n4Dim = mapFilter === "N5" ? "0.22" : "0.95";
+  const bridgeDim = mapFilter === "all" ? "0.7" : "0.22";
+
+  return `
+    <svg class="tokyo-map-svg" viewBox="0 0 820 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="mapBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#14192B"/>
+          <stop offset="55%" stop-color="#1A1F33"/>
+          <stop offset="100%" stop-color="#151828"/>
+        </linearGradient>
+        <linearGradient id="bayWater" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1A3248" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#112233" stop-opacity="0.95"/>
+        </linearGradient>
+        <linearGradient id="n5Route" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#38B6A8"/>
+          <stop offset="50%" stop-color="#4F8EF7"/>
+          <stop offset="100%" stop-color="#E85D4A"/>
+        </linearGradient>
+        <linearGradient id="n4Route" x1="1" y1="0" x2="0" y2="0">
+          <stop offset="0%" stop-color="#D94E5A"/>
+          <stop offset="50%" stop-color="#9B6BFF"/>
+          <stop offset="100%" stop-color="#E5A13E"/>
+        </linearGradient>
+        <filter id="routeGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Parchment-indigo base -->
+      <rect width="820" height="430" fill="url(#mapBg)"/>
+
+      <!-- Subtle Tokyo city block grid -->
+      <g stroke="#F5DFBA" stroke-opacity="0.045" stroke-width="1">
+        <line x1="0" y1="86" x2="820" y2="86"/>
+        <line x1="0" y1="172" x2="820" y2="172"/>
+        <line x1="0" y1="258" x2="820" y2="258"/>
+        <line x1="0" y1="344" x2="820" y2="344"/>
+        <line x1="164" y1="0" x2="164" y2="430"/>
+        <line x1="328" y1="0" x2="328" y2="430"/>
+        <line x1="492" y1="0" x2="492" y2="430"/>
+        <line x1="656" y1="0" x2="656" y2="430"/>
+      </g>
+
+      <!-- Sumida River & Tokyo Bay water feature -->
+      <path d="M740 -10 C705 70, 760 155, 735 245 C715 315, 765 375, 830 410 L830 -10 Z" fill="url(#bayWater)"/>
+      <path d="M520 440 C585 385, 680 390, 830 335 L830 440 Z" fill="url(#bayWater)" opacity="0.85"/>
+      <path d="M740 -10 C705 70, 760 155, 735 245 C715 315, 765 375, 830 410" fill="none" stroke="#5CE1D3" stroke-opacity="0.18" stroke-width="2"/>
+
+      <!-- Meiji Shrine / Yoyogi green forest park patch -->
+      <ellipse cx="615" cy="296" rx="92" ry="62" fill="#1F3B34" opacity="0.55"/>
+      <ellipse cx="645" cy="322" rx="64" ry="40" fill="#254A3F" opacity="0.45"/>
+
+      <!-- Onsen hot-spring hills patch (west) -->
+      <path d="M-10 250 Q95 215 190 265 Q235 295 210 365 Q120 410 -10 380 Z" fill="#2B2336" opacity="0.55"/>
+
+      <!-- Stylized Mount Fuji watermark on western horizon -->
+      <g opacity="0.22" transform="translate(26, 20)">
+        <path d="M12 68 L62 18 L76 18 L126 68 Z" fill="#7D8EC2"/>
+        <path d="M62 18 L76 18 L89 31 L79 28 L72 34 L65 29 L56 34 L49 28 Z" fill="#FFF4DE"/>
+      </g>
+
+      <!-- Traditional stylized map clouds -->
+      <g fill="#F5DFBA" opacity="0.06">
+        <rect x="215" y="185" width="96" height="9" rx="4.5"/>
+        <rect x="242" y="193" width="84" height="7" rx="3.5"/>
+        <rect x="465" y="196" width="110" height="9" rx="4.5"/>
+        <rect x="498" y="204" width="76" height="7" rx="3.5"/>
+      </g>
+
+      <!-- Compass rose (North / 北) -->
+      <g transform="translate(768, 52)" opacity="0.72">
+        <circle cx="0" cy="0" r="22" fill="#141827" stroke="#D9A05B" stroke-width="1.2" stroke-opacity="0.6"/>
+        <polygon points="0,-16 4,-2 0,-6 -4,-2" fill="#E85D4A"/>
+        <polygon points="0,16 4,2 0,6 -4,2" fill="#7E869E"/>
+        <text x="0" y="4" text-anchor="middle" font-family="'Shippori Mincho', serif" font-size="11" font-weight="700" fill="#F8C957">北</text>
+      </g>
+
+      <!-- Map Title Cartouche -->
+      <g transform="translate(22, 355)" opacity="0.82">
+        <rect x="0" y="0" width="118" height="48" rx="8" fill="#111524" stroke="#D9A05B" stroke-opacity="0.45" stroke-width="1.2"/>
+        <text x="59" y="22" text-anchor="middle" font-family="'Shippori Mincho', serif" font-size="14" font-weight="700" fill="#F7EFE0" letter-spacing="2">東京横丁図</text>
+        <text x="59" y="38" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-size="9" fill="#A7AEC4" letter-spacing="1">N5 → N4 LINE</text>
+      </g>
+
+      <!-- N5 Line Path: Konbini (148,116) -> Shinjuku (410,96) -> Izakaya (668,142) -->
+      <path
+        d="M 148 116 C 245 78, 315 80, 410 96 C 508 112, 585 110, 668 142"
+        fill="none"
+        stroke="url(#n5Route)"
+        stroke-width="6"
+        stroke-linecap="round"
+        opacity="${n5Dim}"
+        filter="url(#routeGlow)"
+      />
+      <path
+        d="M 148 116 C 245 78, 315 80, 410 96 C 508 112, 585 110, 668 142"
+        fill="none"
+        stroke="#FFF7E8"
+        stroke-width="1.5"
+        stroke-dasharray="6 8"
+        opacity="${n5Dim}"
+      />
+
+      <!-- Connecting scenic alley bridge: Izakaya (668,142) -> Meiji Shrine (632,306) -->
+      <path
+        d="M 668 142 C 712 205, 695 268, 632 306"
+        fill="none"
+        stroke="#E59866"
+        stroke-width="4"
+        stroke-dasharray="7 7"
+        stroke-linecap="round"
+        opacity="${bridgeDim}"
+      />
+
+      <!-- N4 Line Path: Meiji Shrine (632,306) -> Shibuya (385,332) -> Onsen (164,296) -->
+      <path
+        d="M 632 306 C 542 350, 468 345, 385 332 C 296 318, 232 315, 164 296"
+        fill="none"
+        stroke="url(#n4Route)"
+        stroke-width="6"
+        stroke-linecap="round"
+        opacity="${n4Dim}"
+        filter="url(#routeGlow)"
+      />
+      <path
+        d="M 632 306 C 542 350, 468 345, 385 332 C 296 318, 232 315, 164 296"
+        fill="none"
+        stroke="#FFF7E8"
+        stroke-width="1.5"
+        stroke-dasharray="6 8"
+        opacity="${n4Dim}"
+      />
+
+      <!-- Line labels along tracks -->
+      <g font-family="'Noto Sans JP', sans-serif" font-size="11" font-weight="700">
+        <rect x="242" y="64" width="66" height="20" rx="10" fill="#131828" stroke="#38B6A8" stroke-opacity="0.7" opacity="${n5Dim}"/>
+        <text x="275" y="78" text-anchor="middle" fill="#6CE5D7" opacity="${n5Dim}">N5 LINE</text>
+
+        <rect x="468" y="346" width="66" height="20" rx="10" fill="#131828" stroke="#9B6BFF" stroke-opacity="0.7" opacity="${n4Dim}"/>
+        <text x="501" y="360" text-anchor="middle" fill="#C9ADFF" opacity="${n4Dim}">N4 LINE</text>
+      </g>
+    </svg>
+  `;
+}
