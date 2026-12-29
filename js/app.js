@@ -1596,9 +1596,12 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
-// Warm up voices list for SpeechSynthesis
+// Warm up voices list for SpeechSynthesis (Chrome loads Google 日本語 asynchronously)
 if ("speechSynthesis" in window) {
   window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => {
+    window.speechSynthesis.getVoices();
+  };
 }
 
 render();
